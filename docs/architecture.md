@@ -34,9 +34,9 @@ docs/                  This documentation
 flowchart TB
   subgraph Static["○ Static / shell"]
     Home["/"]
-    Fin["/financiamiento"]
     Cita["/cita"]
-    Other["/garantias · /nosotros · /vende-tu-auto"]
+    Other["/nosotros · /vende-tu-auto"]
+    Legacy["/garantias · /financiamiento → redirect /"]
   end
 
   subgraph PPR["◐ Partial prerender"]

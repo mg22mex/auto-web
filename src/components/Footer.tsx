@@ -38,22 +38,22 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/financiamiento" className="hover:text-white">
-                Financiamiento
-              </Link>
-            </li>
-            <li>
-              <Link href="/garantias" className="hover:text-white">
-                Garantías
-              </Link>
-            </li>
-            <li>
               <Link href="/vende-tu-auto" className="hover:text-white">
                 Vende tu auto
               </Link>
             </li>
             <li>
+              <Link href="/cita" className="hover:text-white">
+                Agenda tu cita
+              </Link>
+            </li>
+            <li>
               <Link href="/nosotros" className="hover:text-white">
+                Nosotros
+              </Link>
+            </li>
+            <li>
+              <Link href="/nosotros#trabaja-con-nosotros" className="hover:text-white">
                 Trabaja con nosotros
               </Link>
             </li>

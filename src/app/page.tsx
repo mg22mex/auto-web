@@ -104,7 +104,7 @@ export default function Home() {
               Enganche desde el 10%. Simula tu plan y nosotros te ayudamos a
               tramitar el crédito.
             </p>
-            <Button href="/financiamiento" variant="primary" className="mt-6">
+            <Button href="#simulador" variant="primary" className="mt-6">
               Simula tu financiamiento
             </Button>
           </div>
@@ -119,8 +119,8 @@ export default function Home() {
               Unidades revisadas, documentación clara y garantía Autosell de
               perfecto funcionamiento.
             </p>
-            <Button href="/garantias" variant="secondary" className="mt-6">
-              Conoce nuestras garantías
+            <Button href="/cita" variant="secondary" className="mt-6">
+              Agenda tu cita
             </Button>
           </div>
         </div>
@@ -157,7 +157,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-16 md:px-6">
+      <section
+        id="simulador"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-16 md:px-6"
+      >
         <FinancingCalculator vehiclePrice={709_000} vehicleLabel="GMC Sierra AT4 2020" />
       </section>
 

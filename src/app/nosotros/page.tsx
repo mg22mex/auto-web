@@ -56,7 +56,9 @@ export default function NosotrosPage() {
         </p>
       </div>
 
-      <WorkWithUsForm className="mt-10" />
+      <div id="trabaja-con-nosotros" className="scroll-mt-24">
+        <WorkWithUsForm className="mt-10" />
+      </div>
     </div>
   );
 }

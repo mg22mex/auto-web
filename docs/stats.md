@@ -8,7 +8,7 @@ Snapshot as of **2026-11-07** (documentation publish). Re-measure after major re
 | --- | --- |
 | Tracked source files (`src/**/*.ts(x)`) | 27 |
 | Approximate LOC in `src` | ~1,940 |
-| App routes (user-facing) | 8 (+ dynamic `/vehiculo/[slug]`) |
+| App routes (user-facing) | 6 (+ dynamic `/vehiculo/[slug]`; 2 legacy redirects) |
 | Shared components | 14 |
 | Lib modules | 5 (`types`, `format`, `financing`, `whatsapp`, `cn`) |
 | Seed inventory vehicles | 8 |
@@ -19,7 +19,7 @@ Snapshot as of **2026-11-07** (documentation publish). Re-measure after major re
 
 | Area | Count / detail |
 | --- | --- |
-| Nav items | 6 (+ Agenda tu cita CTA) |
+| Nav items | 4 (+ Agenda tu cita CTA) |
 | Brand color tokens | 8 |
 | Button variants | 4 (`primary`, `secondary`, `whatsapp`, `ghost`) |
 | Financing plazos | 5 (12–60 months) |
@@ -32,14 +32,14 @@ Snapshot as of **2026-11-07** (documentation publish). Re-measure after major re
 
 | Route | Role |
 | --- | --- |
-| `/` | Hero, search, destacados, financing teaser, lead |
+| `/` | Hero, search, destacados, on-page simulator, lead |
 | `/catalogo` | Filtered inventory (PPR + Suspense) |
 | `/vehiculo/[slug]` | Detail, calculator, lead, JSON-LD |
-| `/financiamiento` | Dedicated simulator |
 | `/cita` | Appointment intake |
-| `/garantias` | Trust content |
-| `/nosotros` | About / contact |
+| `/nosotros` | About / locations / careers |
 | `/vende-tu-auto` | Seller intake |
+| `/financiamiento` | Redirect → `/` (legacy) |
+| `/garantias` | Redirect → `/` (legacy) |
 
 ## Build / runtime
 

@@ -10,8 +10,6 @@ import { cn } from "@/lib/cn";
 const NAV_ITEMS = [
   { href: "/", label: "Inicio" },
   { href: "/catalogo", label: "Catálogo" },
-  { href: "/garantias", label: "Garantías" },
-  { href: "/financiamiento", label: "Financiamiento" },
   { href: "/vende-tu-auto", label: "Vende tu auto" },
   { href: "/nosotros", label: "Nosotros" },
 ] as const;
