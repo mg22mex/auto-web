@@ -6,7 +6,7 @@ import { SearchBar } from "@/components/SearchBar";
 import { VehicleCard } from "@/components/VehicleCard";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { filterVehicles } from "@/data/inventory";
+import { filterVehicles, listBrands } from "@/lib/inventory";
 import { generalWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -49,14 +49,18 @@ async function CatalogResults({
   const priceMin = params.priceMin ? Number(params.priceMin) : undefined;
   const priceMax = params.priceMax ? Number(params.priceMax) : undefined;
 
-  const vehicles = filterVehicles({
+  const filterParams = {
     q,
     make,
     yearMin: Number.isFinite(yearMin) ? yearMin : undefined,
     yearMax: Number.isFinite(yearMax) ? yearMax : undefined,
     priceMin: Number.isFinite(priceMin) ? priceMin : undefined,
     priceMax: Number.isFinite(priceMax) ? priceMax : undefined,
-  });
+  };
+  const [vehicles, brands] = await Promise.all([
+    filterVehicles(filterParams),
+    listBrands(),
+  ]);
 
   return (
     <>
@@ -65,7 +69,7 @@ async function CatalogResults({
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[280px_1fr]">
-        <CatalogFilters />
+        <CatalogFilters brands={brands} />
 
         <div>
           <div className="mb-5 flex items-center justify-between gap-3">

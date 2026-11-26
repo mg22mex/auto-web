@@ -1,6 +1,7 @@
 import type { Vehicle } from "@/lib/types";
 
-export const inventory: Vehicle[] = [
+/** Temporary in-memory catalog until ETL JSON replaces this loader. */
+export const seedVehicles: Vehicle[] = [
   {
     id: "1",
     slug: "gmc-sierra-at4-2020",
@@ -131,7 +132,8 @@ export const inventory: Vehicle[] = [
     images: [
       "https://www.autosell.mx/public/uploads/catalogo/obj1224/big_m13esagm.jpeg",
     ],
-    description: "SUV versátil con estilo deportivo y excelente relación valor-precio.",
+    description:
+      "SUV versátil con estilo deportivo y excelente relación valor-precio.",
   },
   {
     id: "8",
@@ -153,57 +155,3 @@ export const inventory: Vehicle[] = [
       "RAV4 XLE confiable, ideal para familia y aventuras de fin de semana.",
   },
 ];
-
-export function getVehicleBySlug(slug: string): Vehicle | undefined {
-  return inventory.find((v) => v.slug === slug);
-}
-
-export function getFeaturedVehicles(limit = 3): Vehicle[] {
-  return inventory.filter((v) => v.status === "Available").slice(0, limit);
-}
-
-export function searchVehicles(query: string): Vehicle[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return inventory.filter((v) => v.status === "Available");
-
-  return inventory.filter((v) => {
-    if (v.status !== "Available") return false;
-    const haystack = [
-      v.make,
-      v.model,
-      v.bodyType,
-      String(v.year),
-      v.exteriorColor,
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
-  });
-}
-
-export function filterVehicles(params: {
-  make?: string;
-  q?: string;
-  yearMin?: number;
-  yearMax?: number;
-  priceMin?: number;
-  priceMax?: number;
-}): Vehicle[] {
-  return inventory.filter((v) => {
-    if (v.status !== "Available") return false;
-    if (params.make && v.make.toLowerCase() !== params.make.toLowerCase()) {
-      return false;
-    }
-    if (params.yearMin && v.year < params.yearMin) return false;
-    if (params.yearMax && v.year > params.yearMax) return false;
-    if (params.priceMin && v.price < params.priceMin) return false;
-    if (params.priceMax && v.price > params.priceMax) return false;
-    if (params.q) {
-      const haystack = `${v.make} ${v.model} ${v.bodyType} ${v.year}`.toLowerCase();
-      if (!haystack.includes(params.q.toLowerCase())) return false;
-    }
-    return true;
-  });
-}
-
-export const brands = Array.from(new Set(inventory.map((v) => v.make))).sort();

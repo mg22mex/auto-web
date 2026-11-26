@@ -25,10 +25,21 @@ High-performance Next.js replacement for [autosell.mx](https://autosell.mx) — 
 
 ```bash
 npm install
+cp .env.example .env   # optional: DB_* for live catalog sync
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+### Inventory sync (Blackbox → JSON)
+
+```bash
+npm run sync:inventory
+# or offline:
+node scripts/sync-blackbox.mjs --from-json ./exports/blackbox-raw.json
+```
+
+Writes `data/vehicles.json`. If that file is missing/empty, the app falls back to the in-memory seed.
 
 ## Core modules
 

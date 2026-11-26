@@ -17,11 +17,24 @@
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production compile + types
-npm run start    # serve .next
+npm run dev             # http://localhost:3000
+npm run build           # production compile + types
+npm run start           # serve .next
 npm run lint
+npm run sync:inventory  # Blackbox → data/vehicles.json (needs .env or --from-json)
 ```
+
+### Inventory sync
+
+```bash
+cp .env.example .env   # fill DB_* for live MariaDB
+npm run sync:inventory
+
+# Offline / cPanel export without DB credentials:
+node scripts/sync-blackbox.mjs --from-json ./exports/blackbox-raw.json
+```
+
+Raw export shape: `{ "catalogo": [...], "archivos": [...], "categorias": [...], "tipos": [...] }`.
 
 ## Platform & collaboration
 
@@ -71,7 +84,7 @@ From `.cursorrules`:
 2. Strict `Vehicle` typing  
 3. Filters mirrored in URL search params  
 4. Standardized WhatsApp interest message template  
-5. Explicit aspect ratios + lazy-load for media
+5. Explicit aspect ratios + lazy-load for media (`VehicleGallery`: `16/10` + `max-h-[540px]` + `object-contain`)
 
 ## Local notes
 

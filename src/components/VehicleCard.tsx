@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GuaranteedBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { formatKm, formatPrice } from "@/lib/format";
@@ -37,9 +36,6 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
         <span className="absolute right-3 top-3 rounded-md bg-brand-bg/80 px-2 py-1 text-xs font-bold text-white backdrop-blur">
           {vehicle.year}
         </span>
-        {vehicle.guaranteed ? (
-          <GuaranteedBadge className="absolute bottom-3 left-3" />
-        ) : null}
       </Link>
 
       <div className="flex flex-1 flex-col gap-4 p-5">

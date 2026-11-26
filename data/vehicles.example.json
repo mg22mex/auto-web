@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-11-26T00:00:00.000Z",
+  "source": "example",
+  "count": 1,
+  "vehicles": [
+    {
+      "id": "1231",
+      "externalId": "1231",
+      "slug": "gmc-sierra-at4-2020",
+      "make": "GMC",
+      "model": "Sierra AT4",
+      "year": 2020,
+      "price": 709000,
+      "mileage": 71000,
+      "transmission": "Automática",
+      "exteriorColor": "Negro",
+      "bodyType": "Pickup",
+      "guaranteed": true,
+      "status": "Available",
+      "images": [
+        "https://www.autosell.mx/public/uploads/catalogo/obj1231/big_v7di025w.jpeg"
+      ],
+      "description": "Example vehicle snapshot row."
+    }
+  ]
+}

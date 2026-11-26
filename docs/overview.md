@@ -36,11 +36,11 @@ Autosell.MX helps buyers in Chihuahua discover, compare, finance, and inquire ab
 ```
 /                     Home (search, destacados, financing teaser, lead form)
 /catalogo             Inventory + URL-synced filters
-/vehiculo/[slug]      Detail + calculator + lead form + JSON-LD
+/vehiculo/[slug]      Detail + constrained gallery + calculator + lead + JSON-LD
 /financiamiento       Dedicated simulator + lead form
 /cita                 Appointment / showroom visit
 /garantias            Guarantee messaging
-/nosotros             Brand & contact
+/nosotros             Brand, two Chihuahua locations, Trabaja con nosotros
 /vende-tu-auto        Sell / trade-in intake
 ```
 

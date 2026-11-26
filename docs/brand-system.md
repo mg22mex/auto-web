@@ -39,7 +39,9 @@ Source of truth: Autosell identidad visual (Borrador 1) + tokens in `src/app/glo
 | Inventory / form cards | Surface `#082347`, border 1px `#1B3A6B`, radius **24px** |
 | Search bar | Pill (`rounded-full`) with nested red Buscar |
 | Primary / WhatsApp buttons | Pill (`rounded-full`), min touch ~44px (`min-h-11`) |
-| GARANTIZADO badge | Small red rounded rectangle, not a pill |
+| GARANTIZADO badge | Detail gallery only (not on catalog cards) |
+| Detail gallery stage | `aspect-[16/10]`, `max-h-[540px]`, `object-contain` (no viewport blow-ups) |
+| Light site header | White bar + dark logo/nav ink `#182450`; page body stays navy |
 
 ## Component ↔ brand mapping
 
@@ -56,8 +58,10 @@ flowchart TB
   Dom --> Nav[Navbar]
   Dom --> Search[SearchBar]
   Dom --> Card[VehicleCard]
+  Dom --> Gallery[VehicleGallery]
   Dom --> Calc[FinancingCalculator]
   Dom --> Lead[LeadForm]
+  Dom --> Work[WorkWithUsForm]
 ```
 
 ## Do / don’t

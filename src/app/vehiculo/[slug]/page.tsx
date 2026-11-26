@@ -1,28 +1,28 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FinancingCalculator } from "@/components/FinancingCalculator";
 import { Heading } from "@/components/Heading";
 import { LeadForm } from "@/components/LeadForm";
-import { GuaranteedBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { VehicleGallery } from "@/components/VehicleGallery";
 import { VehicleJsonLd } from "@/components/VehicleJsonLd";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { getVehicleBySlug, inventory } from "@/data/inventory";
+import { getVehicleBySlug, listSlugs } from "@/lib/inventory";
 import { estimateMonthlyPayment } from "@/lib/financing";
 import { formatKm, formatPrice } from "@/lib/format";
 import { vehicleInterestMessage, whatsappUrl } from "@/lib/whatsapp";
 
-export function generateStaticParams() {
-  return inventory.map((v) => ({ slug: v.slug }));
+export async function generateStaticParams() {
+  const slugs = await listSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/vehiculo/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const vehicle = getVehicleBySlug(slug);
+  const vehicle = await getVehicleBySlug(slug);
   if (!vehicle) return { title: "Vehículo" };
   return {
     title: `${vehicle.make} ${vehicle.model} ${vehicle.year}`,
@@ -34,13 +34,12 @@ export default async function VehiclePage({
   params,
 }: PageProps<"/vehiculo/[slug]">) {
   const { slug } = await params;
-  const vehicle = getVehicleBySlug(slug);
+  const vehicle = await getVehicleBySlug(slug);
   if (!vehicle) notFound();
 
   const estimate = estimateMonthlyPayment(vehicle.price, 10, 48);
   const wa = whatsappUrl(vehicleInterestMessage(vehicle));
   const modelHighlight = vehicle.model.split(" ").slice(-1)[0];
-  const image = vehicle.images[0];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
@@ -52,30 +51,16 @@ export default async function VehiclePage({
         </Link>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] border border-brand-border bg-brand-surface">
-            {image ? (
-              <Image
-                src={image}
-                alt={`${vehicle.make} ${vehicle.model}`}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 60vw"
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-brand-muted">
-                Foto principal del auto
-              </div>
-            )}
-            {vehicle.guaranteed ? (
-              <GuaranteedBadge className="absolute left-4 top-4" />
-            ) : null}
-          </div>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0">
+          <VehicleGallery
+            images={vehicle.images}
+            alt={`${vehicle.make} ${vehicle.model}`}
+            guaranteed={vehicle.guaranteed}
+          />
         </div>
 
-        <div className="rounded-[24px] border border-brand-border bg-brand-surface p-6 md:p-8">
+        <div className="rounded-[24px] border border-brand-border bg-brand-surface p-6 md:p-8 lg:w-[380px] lg:shrink-0">
           <p className="text-sm font-medium text-brand-accent">
             {vehicle.make} · {vehicle.year}
           </p>

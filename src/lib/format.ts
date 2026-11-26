@@ -10,7 +10,9 @@ export function formatPrice(value: number): string {
   return mxn.format(value);
 }
 
+/** Unknown/empty Blackbox kilometraje is stored as 0 — show a clean label. */
 export function formatKm(value: number): string {
+  if (!value || value <= 0) return "Consultar km";
   return `${number.format(value)} km`;
 }
 

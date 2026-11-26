@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  AI_PHONE_DIGITS,
+  AI_PHONE_DISPLAY,
   BUSINESS_HOURS,
-  PHONE_DISPLAY,
-  SHOWROOM_ADDRESS,
-  WHATSAPP_NUMBER,
+  LOCATIONS,
   whatsappUrl,
   generalWhatsappMessage,
 } from "@/lib/whatsapp";
@@ -52,20 +52,40 @@ export function Footer() {
                 Vende tu auto
               </Link>
             </li>
+            <li>
+              <Link href="/nosotros" className="hover:text-white">
+                Trabaja con nosotros
+              </Link>
+            </li>
           </ul>
         </div>
 
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wide text-white">
-            Contacto
+            Ubicaciones y contacto
           </h3>
-          <ul className="mt-4 space-y-2 text-sm text-brand-muted">
+          <ul className="mt-4 space-y-4 text-sm text-brand-muted">
+            {LOCATIONS.map((loc) => (
+              <li key={loc.id}>
+                <p className="font-semibold text-white">{loc.name}</p>
+                <p>{loc.address}</p>
+                <a
+                  href={`tel:+${loc.phoneTel}`}
+                  className="hover:text-white"
+                >
+                  Tel. {loc.phoneDisplay}
+                </a>
+              </li>
+            ))}
             <li>
-              <a href={`tel:+${WHATSAPP_NUMBER}`} className="hover:text-white">
-                Tel: {PHONE_DISPLAY}
+              <p className="font-semibold text-white">Asistente AI</p>
+              <a
+                href={`tel:+${AI_PHONE_DIGITS}`}
+                className="hover:text-white"
+              >
+                Tel. {AI_PHONE_DISPLAY}
               </a>
             </li>
-            <li>{SHOWROOM_ADDRESS}</li>
             <li>{BUSINESS_HOURS}</li>
             <li>
               <a

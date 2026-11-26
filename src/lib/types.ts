@@ -2,6 +2,8 @@ export type VehicleStatus = "Available" | "Sold";
 
 export type Vehicle = {
   id: string;
+  /** Blackbox `bx_s_catalogo.id` when sourced from ETL */
+  externalId?: string;
   slug: string;
   make: string;
   model: string;
@@ -15,6 +17,8 @@ export type Vehicle = {
   status: VehicleStatus;
   images: string[];
   description: string;
+  /** Flattened Blackbox JSON blobs (caracteristicas / seguridad / conectividad) */
+  specs?: Record<string, string>;
 };
 
 export type PurchaseMethod = "financiado" | "contado";

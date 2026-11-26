@@ -6,7 +6,9 @@
 - **Tailwind CSS v4** via `@tailwindcss/turbopack`
 - **Manrope** (Google Fonts) weights 400–800
 - **Cache Components** + partial prerendering enabled in `next.config.ts`
-- Inventory currently **typed mock data** in `src/data/inventory.ts` (API-ready shape)
+- Inventory via async repository `src/lib/inventory/`
+- Live data: ETL writes `data/vehicles.json`; missing/empty → `seedVehicles` fallback
+- Sync: `npm run sync:inventory` → `scripts/sync-blackbox.mjs` (MariaDB or `--from-json`)
 
 ## Directory layout
 
@@ -14,8 +16,14 @@
 src/
   app/                 Routes (App Router pages)
   components/          UI + domain components
-  data/                Inventory seed / adapters
-  lib/                 Types, financing math, WhatsApp helpers, formatters
+  lib/
+    inventory/         Async repo, mapper, seed, snapshot loader
+    …                  Types, financing, WhatsApp, formatters
+data/
+  vehicles.json        Generated snapshot (gitignored)
+  vehicles.example.json
+scripts/
+  sync-blackbox.mjs    Blackbox ETL
 public/                Logo and static assets
 docs/                  This documentation
 ```
@@ -52,15 +60,27 @@ flowchart LR
 
   Main --> Search[SearchBar]
   Main --> Card[VehicleCard]
+  Main --> Gallery[VehicleGallery]
   Main --> Calc[FinancingCalculator]
   Main --> Lead[LeadForm]
+  Main --> Work[WorkWithUsForm]
   Main --> Filters[CatalogFilters]
 
   Card --> WA[whatsapp.ts]
+  Gallery --> CDN[Autosell CDN images]
   Calc --> FinLib[financing.ts]
   Lead --> WA
-  Card --> Inv[inventory.ts]
+  Work --> WA
+  Card --> Inv[inventory repo]
 ```
+
+## Vehicle detail gallery layout
+
+`/vehiculo/[slug]` uses a two-column grid that keeps the summary card readable:
+
+- Grid: `grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px]` with `min-w-0` on the gallery column so wide CDN photos cannot crush the sidebar.
+- Main stage (`VehicleGallery`): fixed `aspect-[16/10]` + `max-h-[540px]` + `overflow-hidden`; active slide uses `object-contain` (centered) so portrait/landscape inventory photos fit without viewport blow-ups or jump when changing slides.
+- Thumbnail strip: `max-w-full overflow-x-auto`, width-aligned to the main stage.
 
 ## Data model (`Vehicle`)
 
@@ -82,19 +102,21 @@ Per `.cursorrules`:
 
 - Emit **JSON-LD** `schema.org/Vehicle` on detail pages (`VehicleJsonLd`)
 - Include `offers.priceCurrency = MXN`, mileage, model year, brand
-- Prefer explicit image aspect ratios to avoid CLS
-- Lazy-load below-the-fold gallery images
+- Prefer explicit image aspect ratios to avoid CLS (gallery stage `16/10` capped at `540px`)
+- Main gallery uses `object-contain`; cards may still crop with `object-cover`
+- Lazy-load below-the-fold gallery thumbnails
 
 ## Lead channel contract
 
 ```
-https://wa.me/526142274381?text=<urlencoded Spanish message>
+https://wa.me/<NUMBER>?text=<urlencoded Spanish message>
 ```
 
 Canonical vehicle interest copy:
 
 > Hola, estoy interesado en el vehículo: {Make} {Model} {Year} ({Price})
 
+HR / “Trabaja con nosotros” uses `NEXT_PUBLIC_HR_WHATSAPP_NUMBER` (see `.env.example`).  
 Implemented in `src/lib/whatsapp.ts`.
 
 ## Financing engine

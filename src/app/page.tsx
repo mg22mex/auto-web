@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { FinancingCalculator } from "@/components/FinancingCalculator";
 import { Heading } from "@/components/Heading";
@@ -7,7 +8,7 @@ import { LocationChip } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { VehicleCard } from "@/components/VehicleCard";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { getFeaturedVehicles } from "@/data/inventory";
+import { getFeaturedVehicles } from "@/lib/inventory";
 import {
   PHONE_DISPLAY,
   WHATSAPP_NUMBER,
@@ -15,9 +16,31 @@ import {
   whatsappUrl,
 } from "@/lib/whatsapp";
 
-export default function Home() {
-  const featured = getFeaturedVehicles(3);
+async function FeaturedVehicles() {
+  const featured = await getFeaturedVehicles(3);
+  return (
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {featured.map((vehicle, i) => (
+        <VehicleCard key={vehicle.id} vehicle={vehicle} priority={i === 0} />
+      ))}
+    </div>
+  );
+}
 
+function FeaturedFallback() {
+  return (
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div
+          key={i}
+          className="h-80 animate-pulse rounded-[24px] bg-brand-surface"
+        />
+      ))}
+    </div>
+  );
+}
+
+export default function Home() {
   return (
     <>
       <section className="hero-glow">
@@ -63,11 +86,9 @@ export default function Home() {
             Ver catálogo completo →
           </Link>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {featured.map((vehicle, i) => (
-            <VehicleCard key={vehicle.id} vehicle={vehicle} priority={i === 0} />
-          ))}
-        </div>
+        <Suspense fallback={<FeaturedFallback />}>
+          <FeaturedVehicles />
+        </Suspense>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-16 md:px-6">

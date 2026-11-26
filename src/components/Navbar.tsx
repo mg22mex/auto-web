@@ -16,12 +16,16 @@ const NAV_ITEMS = [
   { href: "/nosotros", label: "Nosotros" },
 ] as const;
 
+/** Live autosell.mx header ink — scoped here so page dark theme stays intact. */
+const NAV_INK = "text-[#182450]";
+const NAV_INK_MUTED = "text-[#182450]/80";
+
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brand-border/60 bg-brand-bg/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-black/10 bg-white shadow-[0_1px_0_rgba(24,36,80,0.06)]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
         <Link href="/" className="shrink-0" aria-label="Autosell inicio">
           <Image
@@ -45,10 +49,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "text-white"
-                    : "text-brand-muted hover:text-white",
+                    ? `${NAV_INK} font-semibold`
+                    : `${NAV_INK_MUTED} hover:text-[#182450]`,
                 )}
               >
                 {item.label}
@@ -63,7 +67,7 @@ export function Navbar() {
           </Button>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-border text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#182450]/20 text-[#182450] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -84,19 +88,28 @@ export function Navbar() {
       {open ? (
         <div
           id="mobile-nav"
-          className="border-t border-brand-border bg-brand-surface px-4 py-4 lg:hidden"
+          className="border-t border-black/10 bg-white px-4 py-4 lg:hidden"
         >
           <nav className="flex flex-col gap-1" aria-label="Móvil">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-brand-bg"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "rounded-xl px-3 py-3 text-base font-medium hover:bg-[#f7f7f7]",
+                    active ? `${NAV_INK} font-semibold` : NAV_INK_MUTED,
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <Button href="/cita" variant="primary" className="mt-2 w-full">
               Agenda tu cita
             </Button>

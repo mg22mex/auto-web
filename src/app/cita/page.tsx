@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Heading } from "@/components/Heading";
 import { LeadForm } from "@/components/LeadForm";
-import { SHOWROOM_ADDRESS, BUSINESS_HOURS } from "@/lib/whatsapp";
+import { BUSINESS_HOURS, LOCATIONS } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Agenda tu cita",
@@ -18,7 +18,8 @@ export default function CitaPage() {
         className="text-4xl md:text-5xl"
       />
       <p className="mt-4 max-w-2xl text-brand-muted">
-        Visítanos en {SHOWROOM_ADDRESS}. Horario: {BUSINESS_HOURS}.
+        Visítanos en {LOCATIONS.map((l) => l.address).join(" o ")}. Horario:{" "}
+        {BUSINESS_HOURS}.
       </p>
       <div className="mt-10">
         <LeadForm />

@@ -2,7 +2,6 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
-import { brands } from "@/data/inventory";
 import { cn } from "@/lib/cn";
 
 const YEAR_RANGES = [
@@ -12,7 +11,11 @@ const YEAR_RANGES = [
   { label: "Antes 2018", min: 2000, max: 2017 },
 ] as const;
 
-export function CatalogFilters() {
+type CatalogFiltersProps = {
+  brands: string[];
+};
+
+export function CatalogFilters({ brands }: CatalogFiltersProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
