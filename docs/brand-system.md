@@ -59,10 +59,21 @@ flowchart TB
   Dom --> Search[SearchBar]
   Dom --> Card[VehicleCard]
   Dom --> Gallery[VehicleGallery]
+  Dom --> Certified[CertifiedVehicles]
+  Dom --> Testimonials[TestimonialsCarousel]
   Dom --> Calc[FinancingCalculator]
   Dom --> Lead[LeadForm]
   Dom --> Work[WorkWithUsForm]
 ```
+
+## Home identity pages 4–5
+
+From the visual guide (Borrador 1):
+
+1. **Autos certificados Autosell** — official crest `public/image_57.png` + mechanical / paperwork / asociación points (`CertifiedBadge` + `CertifiedVehicles`); CTAs to `/catalogo` or WhatsApp only.
+2. **Testimonios** — rotating Google Maps reviews per Chihuahua location (`src/data/google-reviews.ts` + `TestimonialsCarousel`).
+3. **Reclutamiento** — dedicated route `/trabaja-con-nosotros` (`WorkWithUsForm` → `NEXT_PUBLIC_HR_WHATSAPP_NUMBER`).
+
 
 ## Do / don’t
 

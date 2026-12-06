@@ -11,6 +11,7 @@ export type {
 export {
   filterVehicles,
   getFeaturedVehicles,
+  getInventoryFilterIndex,
   getVehicleBySlug,
   getVehicles,
   listBrands,
@@ -37,7 +38,13 @@ export {
   sortVehiclesByIdDesc,
 } from "./mapper";
 
-export { applyVehicleFilters, isListed, listBrandsFrom } from "./query";
+export {
+  applyVehicleFilters,
+  buildInventoryFilterIndex,
+  isListed,
+  listBrandsFrom,
+} from "./query";
+export type { InventoryFilterIndex } from "./query";
 export { seedVehicles } from "./seed";
 export {
   extractVehiclesFromSnapshot,

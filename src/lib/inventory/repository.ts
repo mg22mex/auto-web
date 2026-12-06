@@ -1,7 +1,13 @@
 import { cacheLife } from "next/cache";
 import type { Vehicle } from "@/lib/types";
 import { sortVehiclesByIdDesc } from "./mapper";
-import { applyVehicleFilters, isListed, listBrandsFrom } from "./query";
+import {
+  applyVehicleFilters,
+  buildInventoryFilterIndex,
+  isListed,
+  listBrandsFrom,
+  type InventoryFilterIndex,
+} from "./query";
 import { seedVehicles } from "./seed";
 import { readVehiclesSnapshot } from "./snapshot";
 import type { VehicleFilterParams } from "./types";
@@ -46,6 +52,10 @@ export async function getFeaturedVehicles(limit = 3): Promise<Vehicle[]> {
 
 export async function listBrands(): Promise<string[]> {
   return listBrandsFrom(await loadVehicles());
+}
+
+export async function getInventoryFilterIndex(): Promise<InventoryFilterIndex> {
+  return buildInventoryFilterIndex(await loadVehicles());
 }
 
 export async function listSlugs(): Promise<string[]> {

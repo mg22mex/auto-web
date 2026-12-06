@@ -53,7 +53,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/nosotros#trabaja-con-nosotros" className="hover:text-white">
+              <Link href="/trabaja-con-nosotros" className="hover:text-white">
                 Trabaja con nosotros
               </Link>
             </li>

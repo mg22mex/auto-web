@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Heading } from "@/components/Heading";
-import { WorkWithUsForm } from "@/components/WorkWithUsForm";
+import { Button } from "@/components/ui/Button";
 import {
   AI_PHONE_DIGITS,
   AI_PHONE_DISPLAY,
@@ -56,8 +57,20 @@ export default function NosotrosPage() {
         </p>
       </div>
 
-      <div id="trabaja-con-nosotros" className="scroll-mt-24">
-        <WorkWithUsForm className="mt-10" />
+      <div className="mt-10 rounded-[24px] border border-brand-border bg-brand-surface p-6 md:p-8">
+        <p className="text-sm text-brand-muted">
+          ¿Quieres unirte al equipo? Postúlate en{" "}
+          <Link
+            href="/trabaja-con-nosotros"
+            className="font-semibold text-brand-accent hover:underline"
+          >
+            Trabaja con nosotros
+          </Link>
+          .
+        </p>
+        <Button href="/trabaja-con-nosotros" variant="secondary" className="mt-4">
+          Ir a reclutamiento
+        </Button>
       </div>
     </div>
   );

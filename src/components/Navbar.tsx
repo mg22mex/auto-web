@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: "/catalogo", label: "Catálogo" },
   { href: "/vende-tu-auto", label: "Vende tu auto" },
   { href: "/nosotros", label: "Nosotros" },
+  { href: "/trabaja-con-nosotros", label: "Trabaja con nosotros" },
 ] as const;
 
 /** Live autosell.mx header ink — scoped here so page dark theme stays intact. */

@@ -34,11 +34,12 @@ Autosell.MX helps buyers in Chihuahua discover, compare, finance, and inquire ab
 ## Site map (user-facing)
 
 ```
-/                     Home (search, destacados, financing teaser, lead form)
+/                     Home (search, trust pillars, certificado badge, testimonios Google Maps)
 /catalogo             Inventory + URL-synced filters
 /vehiculo/[slug]      Detail + constrained gallery + calculator + lead + JSON-LD
 /cita                 Appointment / showroom visit
-/nosotros             Brand, two Chihuahua locations, Trabaja con nosotros
+/nosotros             Brand + two Chihuahua locations + AI line
+/trabaja-con-nosotros Careers / RH WhatsApp application
 /vende-tu-auto        Sell / trade-in intake
 
 Legacy (redirect → `/`):

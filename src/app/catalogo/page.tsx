@@ -43,17 +43,35 @@ async function CatalogResults({
 }) {
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q : undefined;
-  const make = typeof params.make === "string" ? params.make : undefined;
-  const yearMin = params.yearMin ? Number(params.yearMin) : undefined;
-  const yearMax = params.yearMax ? Number(params.yearMax) : undefined;
+  const brand =
+    typeof params.brand === "string" ? params.brand : undefined;
+  const makeParam =
+    typeof params.make === "string" ? params.make : undefined;
+  const make = makeParam ?? brand;
+  const model =
+    typeof params.model === "string" ? params.model : undefined;
+  const yearExact = params.year ? Number(params.year) : undefined;
+  const yearMinRaw = params.yearMin ? Number(params.yearMin) : undefined;
+  const yearMaxRaw = params.yearMax ? Number(params.yearMax) : undefined;
+  const yearMin = Number.isFinite(yearExact)
+    ? yearExact
+    : Number.isFinite(yearMinRaw)
+      ? yearMinRaw
+      : undefined;
+  const yearMax = Number.isFinite(yearExact)
+    ? yearExact
+    : Number.isFinite(yearMaxRaw)
+      ? yearMaxRaw
+      : undefined;
   const priceMin = params.priceMin ? Number(params.priceMin) : undefined;
   const priceMax = params.priceMax ? Number(params.priceMax) : undefined;
 
   const filterParams = {
     q,
     make,
-    yearMin: Number.isFinite(yearMin) ? yearMin : undefined,
-    yearMax: Number.isFinite(yearMax) ? yearMax : undefined,
+    model,
+    yearMin,
+    yearMax,
     priceMin: Number.isFinite(priceMin) ? priceMin : undefined,
     priceMax: Number.isFinite(priceMax) ? priceMax : undefined,
   };

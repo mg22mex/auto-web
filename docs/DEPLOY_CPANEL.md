@@ -49,7 +49,7 @@ cp .env.example .env
 npm install
 ```
 
-`.env` (never commit):
+`.env` (never commit; start from `.env.example`):
 
 ```env
 DB_HOST=localhost          # or remote MySQL host from cPanel
@@ -57,7 +57,14 @@ DB_PORT=3306
 DB_USER=...
 DB_PASSWORD=...
 DB_NAME=autosell_blackbox  # confirm real DB name
+
+# Client-safe contact / WhatsApp (required for AI line + RH careers form)
+NEXT_PUBLIC_AI_PHONE_DISPLAY=526143992943
+NEXT_PUBLIC_AI_WHATSAPP_NUMBER=5216143992943
+NEXT_PUBLIC_HR_WHATSAPP_NUMBER=5216141639458
 ```
+
+Set the same keys in Neubox **Setup Node.js App → Environment variables** (or the Passenger env UI).
 
 Offline alternative (no DB from the Node host):
 
@@ -111,8 +118,10 @@ npm run start            # PORT=3000 by default
 1. Application root: repo folder  
 2. Application startup file: use a small wrapper or `node_modules/next/dist/bin/next`  
 3. Start command equivalent: `npm run start`  
-4. Set env vars in the Node UI (`DB_*`, `NODE_ENV=production`)  
+4. Set env vars in the Node UI (`DB_*`, `NEXT_PUBLIC_*`, `NODE_ENV=production`)  
 5. Point the subdomain / addon domain to the Node app port via the panel proxy  
+
+**Do not** deploy by syncing a Yandex Disk checkout of `node_modules` / `.next` — those paths get corrupted (zeroed `.bin` shims, duplicate Turbopack `CURRENT (2)` files). Always `npm ci` or `npm install` and `npm run build` on the server (or CI).
 
 ### Apache/nginx reverse proxy (typical)
 
@@ -138,7 +147,11 @@ Possible later if Neubox never gains Node — treat as a separate project milest
 - [ ] `npm run build` succeeds on the Node host  
 - [ ] Cron runs sync without interactive login  
 - [ ] Vehicle images load from `www.autosell.mx` (DNS/SSL OK)  
-- [ ] WhatsApp deep links still hit `526142274381`  
+- [ ] Sales WhatsApp deep links still hit `526142274381`  
+- [ ] `/trabaja-con-nosotros` opens RH WhatsApp (`NEXT_PUBLIC_HR_WHATSAPP_NUMBER`)  
+- [ ] `/nosotros` shows both branches + AI line (`NEXT_PUBLIC_AI_PHONE_DISPLAY`)  
+- [ ] Home quick filter → `/catalogo?brand&model&year` filters inventory  
+- [ ] `/garantias` and `/financiamiento` redirect to `/`  
 - [ ] `.env` is outside git; `data/vehicles.json` may be gitignored and generated on the server  
 
 ---

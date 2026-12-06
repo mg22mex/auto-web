@@ -19,7 +19,7 @@ Snapshot as of **2026-11-07** (documentation publish). Re-measure after major re
 
 | Area | Count / detail |
 | --- | --- |
-| Nav items | 4 (+ Agenda tu cita CTA) |
+| Nav items | 5 (+ Agenda tu cita CTA) |
 | Brand color tokens | 8 |
 | Button variants | 4 (`primary`, `secondary`, `whatsapp`, `ghost`) |
 | Financing plazos | 5 (12–60 months) |
@@ -36,7 +36,8 @@ Snapshot as of **2026-11-07** (documentation publish). Re-measure after major re
 | `/catalogo` | Filtered inventory (PPR + Suspense) |
 | `/vehiculo/[slug]` | Detail, calculator, lead, JSON-LD |
 | `/cita` | Appointment intake |
-| `/nosotros` | About / locations / careers |
+| `/nosotros` | About / locations / AI line |
+| `/trabaja-con-nosotros` | Careers / RH WhatsApp form |
 | `/vende-tu-auto` | Seller intake |
 | `/financiamiento` | Redirect → `/` (legacy) |
 | `/garantias` | Redirect → `/` (legacy) |

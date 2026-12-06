@@ -35,7 +35,7 @@ flowchart TB
   subgraph Static["○ Static / shell"]
     Home["/"]
     Cita["/cita"]
-    Other["/nosotros · /vende-tu-auto"]
+    Other["/nosotros · /vende-tu-auto · /trabaja-con-nosotros"]
     Legacy["/garantias · /financiamiento → redirect /"]
   end
 
@@ -61,9 +61,10 @@ flowchart LR
   Main --> Search[SearchBar]
   Main --> Card[VehicleCard]
   Main --> Gallery[VehicleGallery]
+  Main --> Certified[CertifiedVehicles]
+  Main --> Testimonials[TestimonialsCarousel]
   Main --> Calc[FinancingCalculator]
   Main --> Lead[LeadForm]
-  Main --> Work[WorkWithUsForm]
   Main --> Filters[CatalogFilters]
 
   Card --> WA[whatsapp.ts]

@@ -40,16 +40,25 @@ export function WorkWithUsForm({ className }: WorkWithUsFormProps) {
         className,
       )}
     >
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-accent">
+        Reclutamiento
+      </p>
       <Heading
         as="h2"
-        text="Trabaja con nosotros"
-        highlight="nosotros"
-        className="text-2xl md:text-3xl"
+        text="Únete al equipo Autosell"
+        highlight="Autosell"
+        className="mt-2 text-2xl md:text-3xl"
       />
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand-muted md:text-base">
-        Únete al equipo Autosell en Chihuahua. Completa el formulario y te
-        abriremos WhatsApp con un mensaje listo; después adjunta tu video de
-        presentación.
+        ¿Buscas un empleo estable y buen ambiente de trabajo? Completa el
+        formulario y te abriremos WhatsApp con un mensaje listo para RH.
+      </p>
+      <p className="mt-2 max-w-2xl rounded-xl border border-brand-border bg-brand-bg px-4 py-3 text-sm text-brand-muted">
+        Cuando se abra el chat de WhatsApp, puedes{" "}
+        <span className="font-semibold text-white">
+          adjuntar tu video de presentación directamente
+        </span>{" "}
+        en el siguiente mensaje.
       </p>
 
       <form onSubmit={onSubmit} className="mt-6 grid gap-4 md:grid-cols-2">
