@@ -18,6 +18,8 @@ Neubox **PUSH IT shared hosting** is PHP/cPanel-centric. It is a poor fit for ru
 
 **Recommendation:** Keep MariaDB + uploads + cron ETL on cPanel; run the Next.js app on a Node-capable host (Neubox Node app **or** a small VPS). Sync writes `data/vehicles.json` that the Node app reads.
 
+For a **Git PaaS** (Railway/Render) plus a single allowlisted snapshot worker, see [DEPLOY_PAAS_WORKER.md](./DEPLOY_PAAS_WORKER.md). Do not put `DB_*` on the PaaS runtime.
+
 ---
 
 ## Production data flow

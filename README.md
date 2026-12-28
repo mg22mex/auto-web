@@ -2,7 +2,7 @@
 
 High-performance Next.js replacement for [autosell.mx](https://autosell.mx) — premium pre-owned vehicles in Chihuahua.
 
-**Docs:** see the full suite in [`docs/`](./docs/README.md) (architecture, business flows, brand, timeline, stats, tools).
+**Docs:** see the full suite in [`docs/`](./docs/README.md) (architecture, business flows, brand, timeline, stats, tools, deploy).
 
 ## Stack
 

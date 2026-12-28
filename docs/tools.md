@@ -22,6 +22,7 @@ npm run build           # production compile + types
 npm run start           # serve .next
 npm run lint
 npm run sync:inventory  # Blackbox → data/vehicles.json (needs .env or --from-json)
+bash deploy/worker/sync-snapshot.sh   # worker: nc check + sync + validate
 ```
 
 ### Inventory sync

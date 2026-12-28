@@ -12,6 +12,7 @@ Documentation for the premium pre-owned dealership web app that replaces [autose
 | [Stats](./stats.md) | Repo, product, and performance metrics |
 | [Tools](./tools.md) | Stack, CLIs, and workflow tooling |
 | [Deploy (cPanel)](./DEPLOY_CPANEL.md) | Neubox PUSH IT / Node sync & runbook |
+| [Deploy (PaaS + worker)](./DEPLOY_PAAS_WORKER.md) | Allowlisted snapshot runner + Railway/Render |
 
 **Repository:** [github.com/mg22mex/auto-web](https://github.com/mg22mex/auto-web)  
 **Live legacy site:** [autosell.mx](https://autosell.mx)  

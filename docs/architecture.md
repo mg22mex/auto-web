@@ -9,6 +9,7 @@
 - Inventory via async repository `src/lib/inventory/`
 - Live data: ETL writes `data/vehicles.json`; missing/empty → `seedVehicles` fallback
 - Sync: `npm run sync:inventory` → `scripts/sync-blackbox.mjs` (MariaDB or `--from-json`)
+- Production: allowlisted worker generates `data/vehicles.json`; PaaS fetches the artifact (`docs/DEPLOY_PAAS_WORKER.md`)
 
 ## Directory layout
 

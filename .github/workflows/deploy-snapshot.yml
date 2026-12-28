@@ -1,0 +1,65 @@
+# Generate data/vehicles.json on the allowlisted self-hosted worker and
+# deliver it to the Node web host. DB_* never leave the runner env file.
+#
+# GitHub-hosted cron can be delayed or dropped. Keep workflow_dispatch enabled.
+# For a strict cadence, POST a workflow_dispatch from an external scheduler
+# (see docs/DEPLOY_PAAS_WORKER.md).
+
+name: Deploy inventory snapshot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Best-effort. GitHub may delay or skip scheduled runs.
+    - cron: "*/15 * * * *"
+
+concurrency:
+  group: autosell-inventory-snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: [self-hosted, linux, autosell-sync]
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Blackbox snapshot
+        env:
+          WORKER_ENV_FILE: ${{ vars.WORKER_ENV_FILE }}
+          MIN_VEHICLE_COUNT: ${{ vars.MIN_VEHICLE_COUNT }}
+          MAX_VEHICLE_COUNT: ${{ vars.MAX_VEHICLE_COUNT }}
+        run: bash deploy/worker/sync-snapshot.sh
+
+      - name: Verify vehicle count
+        run: node deploy/worker/validate-snapshot.mjs data/vehicles.json
+
+      - name: Upload snapshot artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: autosell-vehicles-snapshot
+          path: data/vehicles.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Trigger PaaS deploy
+        env:
+          PAAS_DEPLOY_HOOK_URL: ${{ secrets.PAAS_DEPLOY_HOOK_URL }}
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_PROJECT_TOKEN: ${{ secrets.RAILWAY_PROJECT_TOKEN }}
+          RAILWAY_SERVICE_ID: ${{ secrets.RAILWAY_SERVICE_ID }}
+          RAILWAY_ENVIRONMENT_ID: ${{ secrets.RAILWAY_ENVIRONMENT_ID }}
+        run: bash deploy/paas/trigger-deploy.sh
