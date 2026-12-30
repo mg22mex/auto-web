@@ -1,9 +1,12 @@
+export const DEFAULT_ANNUAL_RATE_PERCENT = 12.99;
+export const DEFAULT_ANNUAL_RATE = DEFAULT_ANNUAL_RATE_PERCENT / 100;
+
 /** Simple amortization estimate used by the payment calculator. */
 export function estimateMonthlyPayment(
   price: number,
   downPaymentPercent: number,
   termMonths: number,
-  annualRate = 0.15,
+  annualRate: number = DEFAULT_ANNUAL_RATE,
 ): {
   downPayment: number;
   financedAmount: number;
@@ -28,4 +31,9 @@ export function estimateMonthlyPayment(
 export const TERM_OPTIONS = [12, 24, 36, 48, 60] as const;
 export const MIN_DOWN_PAYMENT_PERCENT = 10;
 export const MAX_DOWN_PAYMENT_PERCENT = 50;
-export const DEFAULT_ANNUAL_RATE = 0.15;
+
+export const VEHICLE_POWERTRAIN_WARRANTY =
+  "2 años en tren motriz y aplican restricciones";
+
+export const FINANCING_ILLUSTRATIVE_DISCLAIMER =
+  "Aplican restricciones; únicamente con fines ilustrativos. El monto y el plan final dependen de aprobación crediticia y condiciones del banco.";

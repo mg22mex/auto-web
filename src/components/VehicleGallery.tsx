@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { GuaranteedBadge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
+import { dedupeGalleryImages } from "@/lib/inventory/mapper";
 
 type VehicleGalleryProps = {
   images: string[];
@@ -16,7 +17,7 @@ export function VehicleGallery({
   alt,
   guaranteed = false,
 }: VehicleGalleryProps) {
-  const photos = images.filter(Boolean);
+  const photos = dedupeGalleryImages(images.filter(Boolean));
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState<Record<number, boolean>>({});
 

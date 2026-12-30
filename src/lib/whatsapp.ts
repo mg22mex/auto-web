@@ -38,6 +38,8 @@ export type BranchLocation = {
   address: string;
   phoneDisplay: string;
   phoneTel: string;
+  /** Branch manager: receives job applications for this branch */
+  hrWhatsapp: string;
 };
 
 export const LOCATIONS: BranchLocation[] = [
@@ -47,6 +49,7 @@ export const LOCATIONS: BranchLocation[] = [
     address: "Periférico de la Juventud 7130, Chihuahua",
     phoneDisplay: PHONE_DISPLAY,
     phoneTel: WHATSAPP_NUMBER,
+    hrWhatsapp: "526145512001",
   },
   {
     id: "division",
@@ -54,6 +57,7 @@ export const LOCATIONS: BranchLocation[] = [
     address: "Av. División del Norte, Chihuahua",
     phoneDisplay: PHONE_DISPLAY,
     phoneTel: WHATSAPP_NUMBER,
+    hrWhatsapp: "526142349504", // San Felipe branch
   },
 ];
 
@@ -89,8 +93,10 @@ export function whatsappUrl(
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
-export function hrWhatsappUrl(text: string): string {
-  return whatsappUrl(text, HR_WHATSAPP_NUMBER);
+/** Routes to the branch manager; HR_WHATSAPP_NUMBER only if the branch is unknown. */
+export function hrWhatsappUrl(text: string, branchName: string): string {
+  const branch = LOCATIONS.find((loc) => loc.name === branchName);
+  return whatsappUrl(text, branch?.hrWhatsapp ?? HR_WHATSAPP_NUMBER);
 }
 
 export function vehicleInterestMessage(

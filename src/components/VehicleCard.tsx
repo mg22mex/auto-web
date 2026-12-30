@@ -54,7 +54,8 @@ export function VehicleCard({ vehicle, priority = false }: VehicleCardProps) {
         </div>
 
         <p className="text-sm text-brand-muted">
-          {vehicle.year} · {formatKm(vehicle.mileage)} · Enganche desde 10%
+          {vehicle.bodyType} · {vehicle.year} · {formatKm(vehicle.mileage)} ·
+          Enganche desde 10%
         </p>
 
         <div className="mt-auto flex flex-col gap-2 sm:flex-row">

@@ -3,12 +3,14 @@
 import { useMemo, useState } from "react";
 import {
   DEFAULT_ANNUAL_RATE,
+  DEFAULT_ANNUAL_RATE_PERCENT,
+  FINANCING_ILLUSTRATIVE_DISCLAIMER,
   MAX_DOWN_PAYMENT_PERCENT,
   MIN_DOWN_PAYMENT_PERCENT,
   TERM_OPTIONS,
   estimateMonthlyPayment,
 } from "@/lib/financing";
-import { formatPercent, formatPrice } from "@/lib/format";
+import { formatAnnualRatePercent, formatPercent, formatPrice } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { financingWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
@@ -106,7 +108,7 @@ export function FinancingCalculator({
             <div className="rounded-xl border border-brand-border bg-brand-bg px-4 py-3">
               <p className="text-xs text-brand-muted">Tasa anual</p>
               <p className="text-lg font-bold text-white">
-                {formatPercent(DEFAULT_ANNUAL_RATE * 100)}*
+                {formatAnnualRatePercent(DEFAULT_ANNUAL_RATE_PERCENT)}*
               </p>
             </div>
             <div className="rounded-xl border border-brand-border bg-brand-bg px-4 py-3">
@@ -125,8 +127,9 @@ export function FinancingCalculator({
               {formatPrice(result.monthlyPayment)}
             </p>
             <p className="mt-3 text-xs leading-relaxed text-brand-muted">
-              *Estimado informativo con tasa de referencia. El plan final depende
-              de aprobación crediticia y condiciones del banco.
+              *Estimación con tasa anual de referencia{" "}
+              {formatAnnualRatePercent(DEFAULT_ANNUAL_RATE_PERCENT)}.{" "}
+              {FINANCING_ILLUSTRATIVE_DISCLAIMER}
             </p>
           </div>
           <Button href={wa} variant="whatsapp" className="w-full">

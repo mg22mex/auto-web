@@ -133,6 +133,47 @@ export function resolveImageUrls(catalogId, archivos) {
     .filter(Boolean);
 }
 
+function imageFileName(url) {
+  const path = String(url ?? "").split("?")[0];
+  const slash = path.lastIndexOf("/");
+  return slash >= 0 ? path.slice(slash + 1) : path;
+}
+
+/** `big_photo.jpg` and `photo.jpg` are the same catalog shot. */
+export function canonicalGalleryKey(url) {
+  const path = String(url ?? "").split("?")[0].trim();
+  const slash = path.lastIndexOf("/");
+  const dir = slash >= 0 ? path.slice(0, slash + 1) : "";
+  const file = slash >= 0 ? path.slice(slash + 1) : path;
+  const bare = file.startsWith("big_") ? file.slice(4) : file;
+  return `${dir}${bare}`.toLowerCase();
+}
+
+/** Keep first occurrence; prefer the `big_` URL when both sizes exist. */
+export function dedupeGalleryImages(urls) {
+  const chosen = new Map();
+  const order = [];
+
+  for (const url of urls) {
+    if (!url) continue;
+    const key = canonicalGalleryKey(url);
+    const existing = chosen.get(key);
+    if (!existing) {
+      chosen.set(key, url);
+      order.push(key);
+      continue;
+    }
+    if (
+      imageFileName(url).startsWith("big_") &&
+      !imageFileName(existing).startsWith("big_")
+    ) {
+      chosen.set(key, url);
+    }
+  }
+
+  return order.map((key) => chosen.get(key));
+}
+
 /** Prefer live-style `big_{file}` ahead of the bare cover/img name. */
 function coverFileCandidates(fileName) {
   const name = String(fileName ?? "").trim();
@@ -175,7 +216,7 @@ export function mergeImageUrls(row, archivos = []) {
     seen.add(url);
     out.push(url);
   }
-  return out;
+  return dedupeGalleryImages(out);
 }
 
 export function sortVehiclesByIdDesc(vehicles) {

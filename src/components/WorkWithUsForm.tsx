@@ -30,7 +30,11 @@ export function WorkWithUsForm({ className }: WorkWithUsFormProps) {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     setSent(true);
-    window.open(hrWhatsappUrl(buildMessage()), "_blank", "noopener,noreferrer");
+    window.open(
+      hrWhatsappUrl(buildMessage(), branch),
+      "_blank",
+      "noopener,noreferrer",
+    );
   }
 
   return (

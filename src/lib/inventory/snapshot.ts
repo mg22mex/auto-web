@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Vehicle, VehicleStatus } from "@/lib/types";
+import { dedupeGalleryImages } from "./mapper";
 
 /** Statically scoped so Turbopack does not trace the whole project. */
 export const VEHICLES_SNAPSHOT_PATH = path.join(
@@ -49,7 +50,10 @@ export function extractVehiclesFromSnapshot(parsed: unknown): Vehicle[] {
       : null;
 
   if (!list) return [];
-  return list.filter(isValidVehicle);
+  return list.filter(isValidVehicle).map((vehicle) => ({
+    ...vehicle,
+    images: dedupeGalleryImages(vehicle.images),
+  }));
 }
 
 export async function readVehiclesSnapshot(): Promise<Vehicle[] | null> {

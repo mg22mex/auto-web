@@ -3,6 +3,7 @@ import type { Vehicle } from "@/lib/types";
 export type VehicleFilterParams = {
   make?: string;
   model?: string;
+  bodyType?: string;
   q?: string;
   yearMin?: number;
   yearMax?: number;

@@ -9,7 +9,10 @@ import { VehicleGallery } from "@/components/VehicleGallery";
 import { VehicleJsonLd } from "@/components/VehicleJsonLd";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { getVehicleBySlug, listSlugs } from "@/lib/inventory";
-import { estimateMonthlyPayment } from "@/lib/financing";
+import {
+  VEHICLE_POWERTRAIN_WARRANTY,
+  estimateMonthlyPayment,
+} from "@/lib/financing";
 import { formatKm, formatPrice } from "@/lib/format";
 import { vehicleInterestMessage, whatsappUrl } from "@/lib/whatsapp";
 
@@ -84,9 +87,10 @@ export default async function VehiclePage({
           <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
             {[
               ["Marca", vehicle.make],
+              ["Tipo", vehicle.bodyType],
               ["Año", String(vehicle.year)],
               ["Kilometraje", formatKm(vehicle.mileage)],
-              ["Garantía", "Perfecto funcionamiento"],
+              ["Garantía", VEHICLE_POWERTRAIN_WARRANTY],
             ].map(([label, value]) => (
               <div
                 key={label}

@@ -6,7 +6,7 @@ import { SearchBar } from "@/components/SearchBar";
 import { VehicleCard } from "@/components/VehicleCard";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { filterVehicles, listBrands } from "@/lib/inventory";
+import { filterVehicles, listBodyTypes, listBrands } from "@/lib/inventory";
 import { generalWhatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ function CatalogShell({ children }: { children: React.ReactNode }) {
           className="mt-3 text-4xl md:text-5xl"
         />
         <p className="mt-3 max-w-2xl text-brand-muted">
-          Filtra por marca, año o precio. Cada unidad incluye opción de
+          Filtra por tipo, marca, año o precio. Cada unidad incluye opción de
           financiamiento desde 10% de enganche.
         </p>
         {children}
@@ -50,6 +50,12 @@ async function CatalogResults({
   const make = makeParam ?? brand;
   const model =
     typeof params.model === "string" ? params.model : undefined;
+  const tipoParam =
+    typeof params.tipo === "string"
+      ? params.tipo
+      : typeof params.bodyType === "string"
+        ? params.bodyType
+        : undefined;
   const yearExact = params.year ? Number(params.year) : undefined;
   const yearMinRaw = params.yearMin ? Number(params.yearMin) : undefined;
   const yearMaxRaw = params.yearMax ? Number(params.yearMax) : undefined;
@@ -70,14 +76,16 @@ async function CatalogResults({
     q,
     make,
     model,
+    bodyType: tipoParam,
     yearMin,
     yearMax,
     priceMin: Number.isFinite(priceMin) ? priceMin : undefined,
     priceMax: Number.isFinite(priceMax) ? priceMax : undefined,
   };
-  const [vehicles, brands] = await Promise.all([
+  const [vehicles, brands, bodyTypes] = await Promise.all([
     filterVehicles(filterParams),
     listBrands(),
+    listBodyTypes(),
   ]);
 
   return (
@@ -87,7 +95,7 @@ async function CatalogResults({
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[280px_1fr]">
-        <CatalogFilters brands={brands} />
+        <CatalogFilters brands={brands} bodyTypes={bodyTypes} />
 
         <div>
           <div className="mb-5 flex items-center justify-between gap-3">

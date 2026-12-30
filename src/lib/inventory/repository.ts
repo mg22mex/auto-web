@@ -5,6 +5,7 @@ import {
   applyVehicleFilters,
   buildInventoryFilterIndex,
   isListed,
+  listBodyTypesFrom,
   listBrandsFrom,
   type InventoryFilterIndex,
 } from "./query";
@@ -52,6 +53,10 @@ export async function getFeaturedVehicles(limit = 3): Promise<Vehicle[]> {
 
 export async function listBrands(): Promise<string[]> {
   return listBrandsFrom(await loadVehicles());
+}
+
+export async function listBodyTypes(): Promise<string[]> {
+  return listBodyTypesFrom(await loadVehicles());
 }
 
 export async function getInventoryFilterIndex(): Promise<InventoryFilterIndex> {

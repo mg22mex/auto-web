@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { InventoryFilterIndex } from "@/lib/inventory";
+import { normalizeBodyType } from "@/lib/inventory/query";
 import { cn } from "@/lib/cn";
 
 type QuickVehicleFilterProps = {
@@ -54,34 +55,84 @@ export function QuickVehicleFilter({
   className,
 }: QuickVehicleFilterProps) {
   const router = useRouter();
+  const [bodyType, setBodyType] = useState("");
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
 
+  const brands = useMemo(() => {
+    if (!bodyType) return index.brands;
+    return index.brandsByBodyType[normalizeBodyType(bodyType)] ?? [];
+  }, [bodyType, index.brands, index.brandsByBodyType]);
+
+  const bodyTypes = useMemo(() => {
+    if (!brand) return index.bodyTypes;
+    return index.bodyTypesByBrand[brandKey(brand)] ?? [];
+  }, [brand, index.bodyTypes, index.bodyTypesByBrand]);
+
   const models = useMemo(() => {
     if (!brand) return [];
+    if (bodyType) {
+      return (
+        index.modelsByBrandBodyType[
+          `${normalizeBodyType(bodyType)}::${brandKey(brand)}`
+        ] ?? []
+      );
+    }
     return index.modelsByBrand[brandKey(brand)] ?? [];
-  }, [brand, index.modelsByBrand]);
+  }, [brand, bodyType, index.modelsByBrand, index.modelsByBrandBodyType]);
 
   const years = useMemo(() => {
-    if (!brand || !model) {
-      if (!brand) return [];
-      // Years for brand across all models until a model is chosen
+    if (!brand) return [];
+    const yearMap = bodyType
+      ? index.yearsByBrandModelBodyType
+      : index.yearsByBrandModel;
+    const keyFor = (make: string, nextModel: string) =>
+      bodyType
+        ? `${normalizeBodyType(bodyType)}::${brandModelKey(make, nextModel)}`
+        : brandModelKey(make, nextModel);
+
+    if (!model) {
       const set = new Set<number>();
-      for (const m of models) {
-        for (const y of index.yearsByBrandModel[brandModelKey(brand, m)] ?? []) {
-          set.add(y);
+      for (const nextModel of models) {
+        for (const value of yearMap[keyFor(brand, nextModel)] ?? []) {
+          set.add(value);
         }
       }
       return Array.from(set).sort((a, b) => b - a);
     }
-    return index.yearsByBrandModel[brandModelKey(brand, model)] ?? [];
-  }, [brand, model, models, index.yearsByBrandModel]);
+    return yearMap[keyFor(brand, model)] ?? [];
+  }, [
+    brand,
+    bodyType,
+    model,
+    models,
+    index.yearsByBrandModel,
+    index.yearsByBrandModelBodyType,
+  ]);
+
+  function onBodyTypeChange(next: string) {
+    setBodyType(next);
+    setModel("");
+    setYear("");
+    if (brand && next) {
+      const allowed = index.brandsByBodyType[normalizeBodyType(next)] ?? [];
+      if (!allowed.some((item) => item.toLowerCase() === brand.toLowerCase())) {
+        setBrand("");
+      }
+    }
+  }
 
   function onBrandChange(next: string) {
     setBrand(next);
     setModel("");
     setYear("");
+    if (bodyType && next) {
+      const allowed = index.bodyTypesByBrand[brandKey(next)] ?? [];
+      if (!allowed.some((item) => normalizeBodyType(item) === normalizeBodyType(bodyType))) {
+        setBodyType("");
+      }
+    }
   }
 
   function onModelChange(next: string) {
@@ -92,6 +143,7 @@ export function QuickVehicleFilter({
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const params = new URLSearchParams();
+    if (bodyType) params.set("tipo", bodyType);
     if (brand) {
       params.set("brand", brand);
       params.set("make", brand.toLowerCase());
@@ -114,7 +166,30 @@ export function QuickVehicleFilter({
         className,
       )}
     >
-      <div className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1fr_auto] xl:items-end">
+        <div className="text-left">
+          <label
+            htmlFor="quick-tipo"
+            className="mb-2 flex items-center gap-2 text-sm font-semibold text-brand-accent"
+          >
+            <CarIcon className="text-brand-accent" />
+            Tipo de vehículo
+          </label>
+          <select
+            id="quick-tipo"
+            value={bodyType}
+            onChange={(e) => onBodyTypeChange(e.target.value)}
+            className={selectClass}
+          >
+            <option value="">Sedán, SUV, PickUp...</option>
+            {bodyTypes.map((tipo) => (
+              <option key={tipo} value={tipo}>
+                {tipo}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div className="text-left">
           <label
             htmlFor="quick-brand"
@@ -130,7 +205,7 @@ export function QuickVehicleFilter({
             className={selectClass}
           >
             <option value="">Buscar marca</option>
-            {index.brands.map((b) => (
+            {brands.map((b) => (
               <option key={b} value={b}>
                 {b}
               </option>
@@ -188,7 +263,7 @@ export function QuickVehicleFilter({
 
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-red px-5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#c01b21] md:self-end"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-red px-5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#c01b21] xl:self-end"
         >
           Buscar auto
         </button>

@@ -19,3 +19,11 @@ export function formatKm(value: number): string {
 export function formatPercent(value: number): string {
   return `${Math.round(value)}%`;
 }
+
+/** Annual interest rate labels (e.g. 12.99% — avoid rounding whole percents). */
+export function formatAnnualRatePercent(value: number): string {
+  const rounded = Math.round(value * 100) / 100;
+  const text =
+    Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+  return `${text}%`;
+}

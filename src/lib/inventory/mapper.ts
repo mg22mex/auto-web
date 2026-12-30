@@ -172,6 +172,47 @@ export function resolveSingleImageUrl(
   return joinUrl(MEDIA_BASE, `obj${catalogId}`, file);
 }
 
+function imageFileName(url: string): string {
+  const path = url.split("?")[0] ?? url;
+  const slash = path.lastIndexOf("/");
+  return slash >= 0 ? path.slice(slash + 1) : path;
+}
+
+/** `big_photo.jpg` and `photo.jpg` are the same catalog shot. */
+export function canonicalGalleryKey(url: string): string {
+  const path = (url.split("?")[0] ?? url).trim();
+  const slash = path.lastIndexOf("/");
+  const dir = slash >= 0 ? path.slice(0, slash + 1) : "";
+  const file = slash >= 0 ? path.slice(slash + 1) : path;
+  const bare = file.startsWith("big_") ? file.slice(4) : file;
+  return `${dir}${bare}`.toLowerCase();
+}
+
+/** Keep first occurrence; prefer the `big_` URL when both sizes exist. */
+export function dedupeGalleryImages(urls: string[]): string[] {
+  const chosen = new Map<string, string>();
+  const order: string[] = [];
+
+  for (const url of urls) {
+    if (!url) continue;
+    const key = canonicalGalleryKey(url);
+    const existing = chosen.get(key);
+    if (!existing) {
+      chosen.set(key, url);
+      order.push(key);
+      continue;
+    }
+    if (
+      imageFileName(url).startsWith("big_") &&
+      !imageFileName(existing).startsWith("big_")
+    ) {
+      chosen.set(key, url);
+    }
+  }
+
+  return order.map((key) => chosen.get(key)!);
+}
+
 /** Prefer live-style `big_{file}` ahead of the bare cover/img name. */
 function coverFileCandidates(fileName: string): string[] {
   const name = fileName.trim();
@@ -217,7 +258,7 @@ export function mergeImageUrls(
     seen.add(url);
     out.push(url);
   }
-  return out;
+  return dedupeGalleryImages(out);
 }
 
 export function sortVehiclesByIdDesc(vehicles: Vehicle[]): Vehicle[] {

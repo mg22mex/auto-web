@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
+import { bodyTypesMatch } from "@/lib/inventory/query";
 import { cn } from "@/lib/cn";
 
 const YEAR_RANGES = [
@@ -13,13 +14,15 @@ const YEAR_RANGES = [
 
 type CatalogFiltersProps = {
   brands: string[];
+  bodyTypes: string[];
 };
 
-export function CatalogFilters({ brands }: CatalogFiltersProps) {
+export function CatalogFilters({ brands, bodyTypes }: CatalogFiltersProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const selectedMake = searchParams.get("make") ?? "";
+  const selectedTipo = searchParams.get("tipo") ?? searchParams.get("bodyType") ?? "";
   const yearMin = searchParams.get("yearMin");
   const yearMax = searchParams.get("yearMax");
   const priceMin = searchParams.get("priceMin") ?? "";
@@ -39,6 +42,39 @@ export function CatalogFilters({ brands }: CatalogFiltersProps) {
 
   return (
     <aside className="space-y-4 rounded-[24px] border border-brand-border bg-brand-surface p-5">
+      <div>
+        <h2 className="text-sm font-bold uppercase tracking-wide text-white">
+          Tipo
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {bodyTypes.map((bodyType) => {
+            const active = selectedTipo
+              ? bodyTypesMatch(selectedTipo, bodyType)
+              : false;
+            return (
+              <button
+                key={bodyType}
+                type="button"
+                onClick={() =>
+                  update({
+                    tipo: active ? null : bodyType,
+                    bodyType: null,
+                  })
+                }
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-semibold min-h-9",
+                  active
+                    ? "border-brand-accent bg-brand-bg text-white"
+                    : "border-brand-border text-brand-muted hover:text-white",
+                )}
+              >
+                {bodyType}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div>
         <h2 className="text-sm font-bold uppercase tracking-wide text-white">
           Marca

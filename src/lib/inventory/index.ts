@@ -14,6 +14,7 @@ export {
   getInventoryFilterIndex,
   getVehicleBySlug,
   getVehicles,
+  listBodyTypes,
   listBrands,
   listSlugs,
 } from "./repository";
@@ -22,6 +23,8 @@ export {
   isPublicPublished,
   mapBlackboxCatalog,
   mapBlackboxRowToVehicle,
+  canonicalGalleryKey,
+  dedupeGalleryImages,
   mergeImageUrls,
   parseJsonField,
   resolveBodyType,
@@ -40,9 +43,13 @@ export {
 
 export {
   applyVehicleFilters,
+  bodyTypesMatch,
   buildInventoryFilterIndex,
   isListed,
+  isUsableBodyType,
+  listBodyTypesFrom,
   listBrandsFrom,
+  normalizeBodyType,
 } from "./query";
 export type { InventoryFilterIndex } from "./query";
 export { seedVehicles } from "./seed";

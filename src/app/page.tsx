@@ -17,7 +17,7 @@ async function HomeQuickFilter() {
 
 function QuickFilterFallback() {
   return (
-    <div className="h-[7.5rem] animate-pulse rounded-[20px] border border-brand-border bg-brand-surface" />
+    <div className="h-[11.5rem] animate-pulse rounded-[20px] border border-brand-border bg-brand-surface xl:h-[7.5rem]" />
   );
 }
 
@@ -53,7 +53,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mx-auto mt-8 max-w-5xl">
+          <div className="mx-auto mt-8 max-w-6xl">
             <Suspense fallback={<QuickFilterFallback />}>
               <HomeQuickFilter />
             </Suspense>
