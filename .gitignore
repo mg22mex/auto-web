@@ -57,3 +57,13 @@ deploy/worker/.env.worker
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Layover (Control de Unidades). The GitHub repo is public: keep the audit,
+# the internal source HTML, real backups and logins out of it.
+/docs/layover/
+/layover/source/*.html
+/layover/dist/
+/layover/node_modules/
+Respaldo_Unidades_*.json
+.htpasswd
+*.htpasswd

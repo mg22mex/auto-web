@@ -1,0 +1,7 @@
+# Layover database: local connections only, small memory footprint (the droplet also runs Next.js).
+[mariadbd]
+bind-address = 127.0.0.1
+skip-name-resolve
+innodb_buffer_pool_size = 128M
+max_connections = 30
+max_allowed_packet = 64M

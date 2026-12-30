@@ -1,0 +1,32 @@
+[Unit]
+Description=Autosell v37 layover API
+After=network.target mariadb.service
+Wants=mariadb.service
+
+[Service]
+Type=simple
+User=autosell-layover
+Group=autosell-layover
+WorkingDirectory=/opt/autosell-layover
+EnvironmentFile=/etc/autosell/layover.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node api/server.mjs
+Restart=always
+RestartSec=3
+UMask=0077
+StateDirectory=autosell-layover
+StateDirectoryMode=0700
+MemoryMax=700M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

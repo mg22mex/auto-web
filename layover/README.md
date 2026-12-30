@@ -1,0 +1,123 @@
+# Autosell v37 layover
+
+Internal vehicle control page (`Control_de_Unidades37.html`) with shared server storage instead of
+IndexedDB/localStorage. It is separate from the public site: its own port, service, database, system
+user and folders. Nothing in `/opt/auto-web`, `web.env`, `autosell_blackbox` or the cutover scripts uses it.
+
+URL: **https://autosell.mx:8443/** (Basic Auth)
+
+> This GitHub repository is public. The v37 HTML (`layover/source/`), the built page (`layover/dist/`)
+> and the technical audit (`docs/layover/`) are gitignored because they contain internal commission
+> rules. Keep a private copy of them; a fresh clone cannot build without the source HTML.
+
+## Layout
+
+| Where | What |
+|---|---|
+| `build.mjs`, `web/sync.js` | Patch the original HTML into `dist/`. The build stops if any patch no longer matches |
+| `api/` | Express API on `127.0.0.1:3020` |
+| `sql/001_init.sql` | `layover_state`, `folios`, `audit_log` (applied by the installer) |
+| `sql/next/010_normalized.sql` | Normalized `unidades` / `vendedores` with backfill (**not** applied; see below) |
+| `deploy/` | Installer, Nginx site, systemd unit, user and restore scripts |
+
+On the droplet: code `/opt/autosell-layover`, page `/var/www/autosell-layover`, photos/invoices and
+snapshots `/var/lib/autosell-layover/{blobs,backups}`, settings `/etc/autosell/layover.env`, logins
+`/etc/nginx/autosell-layover.htpasswd`, Nginx site `/etc/nginx/sites-available/autosell-layover`.
+
+## Environment (`/etc/autosell/layover.env`, root, 600)
+
+`DB_HOST` `DB_PORT` `DB_USER` `DB_PASSWORD` `DB_NAME` `PORT` `LAYOVER_DATA_DIR` `LAYOVER_BACKUP_DAYS`.
+Template: `deploy/layover.env.example`. The installer generates `DB_PASSWORD`. Never copy these keys to `web.env`.
+
+## Deploy or update
+
+```bash
+# locally, in layover/
+npm ci && npm run build
+tar czf - package.json package-lock.json README.md api sql deploy dist \
+  | ssh root@162.243.111.103 'mkdir -p /opt/autosell-layover && tar xzf - -C /opt/autosell-layover'
+ssh root@162.243.111.103 'bash /opt/autosell-layover/deploy/install.sh'
+```
+
+The installer can be repeated; it keeps the data, the DB password and the logins.
+
+## Logins
+
+One login per employee: the name is what the page and `audit_log` record.
+
+```bash
+bash /opt/autosell-layover/deploy/add-user.sh maria            # prints a password once; repeat to reset
+bash /opt/autosell-layover/deploy/add-user.sh --remove maria
+```
+
+The first login (`admin`) is in `/root/.config/autosell/layover-initial-login.txt`. Changes apply at once.
+
+There are no roles: **every login sees costs, commissions and customer data, and can edit or delete.**
+
+## How saving works
+
+- `GET /api/state` returns everything plus a `version`; `PUT /api/state` must send the version it was based on.
+- If someone else saved first, the page reloads and reapplies the change. If they changed **the same unit**,
+  it asks: go back, keep mine, or use the server's.
+- A save that would drop a unit without listing it in `eliminadas` is rejected.
+- Receipt folios come from the server, so two browsers never issue the same number. Cancelled saves can leave gaps.
+- Other browsers pick up changes within about 15 seconds.
+
+## Snapshots and restore
+
+Every write saves the state before and after it as `<UTC time>_v<version>_auto.json.gz`. A write is refused if
+the "before" snapshot fails. `POST /api/backups` adds a `_manual` one. Automatic snapshots older than
+`LAYOVER_BACKUP_DAYS` are thinned to one per day. Snapshots reference photos by hash, so `blobs/` is never pruned.
+
+```bash
+bash /opt/autosell-layover/deploy/restore.sh                 # list
+bash /opt/autosell-layover/deploy/restore.sh <file>.json.gz  # restore as a new version
+```
+
+A restore can itself be undone by restoring the version before it.
+
+**These snapshots are on the droplet's own disk.** Copy them elsewhere regularly, for example:
+
+```bash
+ssh root@162.243.111.103 'tar czf - -C /var/lib autosell-layover' > layover-$(date +%F).tar.gz
+```
+
+The page's **Respaldo** button downloads a full JSON with photos included; **Restaurar** imports it, or any
+v37 backup. Units with the same ID are replaced and nothing else is deleted. An empty backup changes nothing.
+
+## Verify
+
+```bash
+nginx -t && systemctl is-active autosell-layover mariadb
+curl -s -o /dev/null -w '%{http_code}\n' https://autosell.mx:8443/                      # 401
+curl -s -o /dev/null -w '%{http_code}\n' -u admin https://autosell.mx:8443/             # 200 (asks password)
+curl -s -u admin -X POST https://autosell.mx:8443/api/backups                           # snapshot name
+curl -s -o /dev/null -w '%{http_code}\n' -u admin https://autosell.mx:8443/README.md    # 404
+grep -c '^DB_' /etc/autosell/web.env                                                    # 0
+journalctl -u autosell-layover -n 50 --no-pager
+```
+
+Persistence: create a unit, open an incognito window or another browser, log in, and it should be there.
+
+API tests need a disposable MariaDB with `sql/001_init.sql` applied and a user with the installer's grants;
+they reset the tables: `LAYOVER_TEST_DB=desechable DB_HOST=… DB_PORT=… DB_USER=… DB_PASSWORD=… DB_NAME=… npm test`.
+
+## Nginx
+
+```bash
+nginx -t && systemctl reload nginx
+rm /etc/nginx/sites-enabled/autosell-layover && nginx -t && systemctl reload nginx   # take the page offline
+```
+
+## Normalized tables (next phase)
+
+The source of truth today is the JSON in `layover_state.doc`. `sql/next/010_normalized.sql` creates and fills
+`unidades` and `vendedores` from it for SQL reporting. It is repeatable, but it is a copy: the page does not
+read or update it. Run it with `mariadb autosell_layover < sql/next/010_normalized.sql`.
+
+## Optional: move to layover.autosell.mx
+
+1. At Neubox DNS, add an A record `layover` → `162.243.111.103`. Do not touch `mail` or `nube`.
+2. `certbot certonly --nginx -d layover.autosell.mx`
+3. In the Nginx site, change `listen` to 443, `server_name` and the two certificate paths, and remove `error_page 497`.
+   Then `nginx -t && systemctl reload nginx`.
