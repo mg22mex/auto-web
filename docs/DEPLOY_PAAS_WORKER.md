@@ -1,5 +1,7 @@
 # Git PaaS + allowlisted snapshot worker
 
+> **Not in use.** Production runs on a droplet: see [DEPLOY_VPS.md](./DEPLOY_VPS.md). Kept as an alternative.
+
 Decoupled inventory pipeline for Autosell Auto-web.
 
 - The **Next.js Node host** (Railway, Render, or any Git PaaS) serves `/`, `/catalogo`, and `/vehiculo/[slug]` from `data/vehicles.json`.
@@ -203,7 +205,7 @@ BASE_URL=https://<staging-host> bash deploy/paas/smoke-check.sh http
 - [ ] A `/vehiculo/[slug]` page renders gallery images from `https://www.autosell.mx/public/uploads/catalogo/...`
 - [ ] `generateMetadata` title includes make / model / year
 - [ ] WhatsApp CTAs still open
-- [ ] `/trabaja-con-nosotros` uses `NEXT_PUBLIC_HR_WHATSAPP_NUMBER`
+- [ ] `/trabaja-con-nosotros` opens the chosen branch manager's WhatsApp (`LOCATIONS[].hrWhatsapp`)
 - [ ] PaaS env has **no** `DB_PASSWORD`
 - [ ] Latest Actions run uploaded `autosell-vehicles-snapshot` and triggered deploy
 - [ ] Runner service is **Idle/Online** and on a current runner version

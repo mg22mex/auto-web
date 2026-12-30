@@ -72,7 +72,7 @@ From the visual guide (Borrador 1):
 
 1. **Autos certificados Autosell** — official crest `public/image_57.png` + mechanical / paperwork / asociación points (`CertifiedBadge` + `CertifiedVehicles`); CTAs to `/catalogo` or WhatsApp only.
 2. **Testimonios** — rotating Google Maps reviews per Chihuahua location (`src/data/google-reviews.ts` + `TestimonialsCarousel`).
-3. **Reclutamiento** — dedicated route `/trabaja-con-nosotros` (`WorkWithUsForm` → `NEXT_PUBLIC_HR_WHATSAPP_NUMBER`).
+3. **Reclutamiento** — dedicated route `/trabaja-con-nosotros` (`WorkWithUsForm` → manager of the selected branch, `LOCATIONS[].hrWhatsapp`).
 
 
 ## Do / don’t

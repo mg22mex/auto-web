@@ -7,13 +7,13 @@ End-to-end journeys for Autosell.MX buyers, sellers, and the sales desk.
 ```mermaid
 flowchart TD
   A[Landing / Inicio] --> B{Intent}
-  B -->|Browse featured| C[Autos destacados]
+  B -->|Pick tipo · marca · modelo · año| C[Quick filter]
   B -->|Search| D[SearchBar query]
   B -->|WhatsApp early| W1[General WhatsApp]
-  C --> E[VehicleCard]
+  C --> F
   D --> F[/catalogo?q=.../]
-  F --> G[Apply filters<br/>marca · año · precio]
-  G --> E
+  F --> G[Apply filters<br/>tipo · marca · año · precio]
+  G --> E[VehicleCard]
   E -->|Ver detalles| H[/vehiculo/slug/]
   E -->|WhatsApp| W2[Vehicle-prefilled WhatsApp]
   H --> I[Review specs + GARANTIZADO]
@@ -41,7 +41,7 @@ sequenceDiagram
   participant Data as filterVehicles()
   participant Cards as VehicleCard grid
 
-  Buyer->>UI: Select make / year / price / q
+  Buyer->>UI: Select tipo / make / year / price / q
   UI->>Router: push /catalogo?make=ford&yearMin=2021...
   Router->>Data: parse searchParams
   Data-->>Cards: Available vehicles matching filters
@@ -56,7 +56,7 @@ flowchart LR
   P --> TM[Plazo select 12–60]
   DP --> M[estimateMonthlyPayment]
   TM --> M
-  R[Tasa ref. 15%] --> M
+  R[Tasa ref. 12.99%] --> M
   M --> OUT[Pago mensual estimado]
   OUT --> WA[WhatsApp cotización]
   WA --> ADV[Asesor confirma<br/>condiciones reales banco]
@@ -91,7 +91,7 @@ flowchart TD
   Page --> Lead[LeadForm]
   Lead --> WA[WhatsApp to desk]
   WA --> Book[Advisor schedules visit]
-  Book --> Show[Showroom · Perif. De la Juventud #7133]
+  Book --> Show[Showroom · Periférico 7130 or División del Norte]
 ```
 
 ## 6. Sell / trade-in intake
@@ -106,19 +106,28 @@ flowchart TD
   Offer --> BuyerFlow[Optionally enter buyer inventory flow]
 ```
 
-## 7. Internal ops loop (target state)
-
-Current site uses static inventory seed. Intended future loop:
+## 7. Job applications
 
 ```mermaid
 flowchart LR
-  Upload[Auto-upload / inventory ops] --> DB[(Inventory source)]
-  DB --> Web[auto-web catalog]
-  Web --> Leads[WhatsApp / form leads]
-  Leads --> CRM[Sales follow-up]
-  CRM --> Status[Mark Sold / Available]
-  Status --> DB
+  F[/trabaja-con-nosotros/] --> B{Sucursal preferida}
+  B -->|Periférico de la Juventud| P[Periférico manager on WhatsApp]
+  B -->|Av. División del Norte| S[San Felipe manager on WhatsApp]
 ```
+
+## 8. Inventory loop
+
+```mermaid
+flowchart LR
+  Staff[Staff in Blackbox admin] --> DB[(autosell_blackbox)]
+  DB -->|every 15 min| Web[autosell.mx catalog]
+  Web --> Leads[WhatsApp leads]
+  Leads --> Sales[Sales follow-up]
+  Sales --> Staff
+```
+
+The internal v37 page ([layover](../layover/README.md)) tracks units, receipts, sales and commissions in its own
+database. **It is not connected to the public catalog:** marking a unit sold there does not change autosell.mx.
 
 ## Role of color in the funnel
 

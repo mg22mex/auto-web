@@ -1,5 +1,7 @@
 # Deploying Autosell Auto-web on Neubox cPanel (PUSH IT)
 
+> **Not in use.** Production runs on a droplet: see [DEPLOY_VPS.md](./DEPLOY_VPS.md). Kept as an alternative.
+
 ## Reality check
 
 This app is **Next.js 16 App Router** with:
@@ -150,7 +152,7 @@ Possible later if Neubox never gains Node — treat as a separate project milest
 - [ ] Cron runs sync without interactive login  
 - [ ] Vehicle images load from `www.autosell.mx` (DNS/SSL OK)  
 - [ ] Sales WhatsApp deep links still hit `526142274381`  
-- [ ] `/trabaja-con-nosotros` opens RH WhatsApp (`NEXT_PUBLIC_HR_WHATSAPP_NUMBER`)  
+- [ ] `/trabaja-con-nosotros` opens the chosen branch manager's WhatsApp (`LOCATIONS[].hrWhatsapp`)  
 - [ ] `/nosotros` shows both branches + AI line (`NEXT_PUBLIC_AI_PHONE_DISPLAY`)  
 - [ ] Home quick filter → `/catalogo?brand&model&year` filters inventory  
 - [ ] `/garantias` and `/financiamiento` redirect to `/`  

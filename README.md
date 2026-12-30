@@ -1,6 +1,8 @@
 # Autosell.MX Web
 
-High-performance Next.js replacement for [autosell.mx](https://autosell.mx) — premium pre-owned vehicles in Chihuahua.
+The Next.js site behind [autosell.mx](https://autosell.mx) — premium pre-owned vehicles in Chihuahua.
+
+**Production and deploys:** [docs/DEPLOY_VPS.md](./docs/DEPLOY_VPS.md) · **Internal v37 page:** [layover/README.md](./layover/README.md)
 
 **Docs:** see the full suite in [`docs/`](./docs/README.md) (architecture, business flows, brand, timeline, stats, tools, deploy).
 
@@ -60,6 +62,8 @@ Writes `data/vehicles.json`. If that file is missing/empty, the app falls back t
 | [docs/timeline.md](./docs/timeline.md) | History & roadmap |
 | [docs/stats.md](./docs/stats.md) | Repo & product metrics |
 | [docs/tools.md](./docs/tools.md) | Stack & workflow tooling |
+| [docs/DEPLOY_VPS.md](./docs/DEPLOY_VPS.md) | Live server, deploy, rollback |
+| [layover/README.md](./layover/README.md) | Internal vehicle control page |
 
 ## Repository
 

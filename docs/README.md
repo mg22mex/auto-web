@@ -1,6 +1,6 @@
 # Autosell.MX — Website Documentation
 
-Documentation for the premium pre-owned dealership web app that replaces [autosell.mx](https://autosell.mx) (Chihuahua, Mexico).
+Documentation for the premium pre-owned dealership web app behind [autosell.mx](https://autosell.mx) (Chihuahua, Mexico).
 
 | Document | Contents |
 | --- | --- |
@@ -11,9 +11,11 @@ Documentation for the premium pre-owned dealership web app that replaces [autose
 | [Timeline](./timeline.md) | Project history and roadmap |
 | [Stats](./stats.md) | Repo, product, and performance metrics |
 | [Tools](./tools.md) | Stack, CLIs, and workflow tooling |
-| [Deploy (cPanel)](./DEPLOY_CPANEL.md) | Neubox PUSH IT / Node sync & runbook |
-| [Deploy (PaaS + worker)](./DEPLOY_PAAS_WORKER.md) | Allowlisted snapshot runner + Railway/Render |
+| [**Production (VPS)**](./DEPLOY_VPS.md) | How the live site runs, deploy, rollback, known issues |
+| [Internal layover (v37)](../layover/README.md) | Employee vehicle control page: runbook, logins, backups |
+| [Deploy (cPanel)](./DEPLOY_CPANEL.md) | Alternative, not in use |
+| [Deploy (PaaS + worker)](./DEPLOY_PAAS_WORKER.md) | Alternative, not in use |
 
 **Repository:** [github.com/mg22mex/auto-web](https://github.com/mg22mex/auto-web)  
-**Live legacy site:** [autosell.mx](https://autosell.mx)  
+**Live site:** [autosell.mx](https://autosell.mx)  
 **Local app:** `npm run dev` → http://localhost:3000

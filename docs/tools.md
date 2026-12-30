@@ -46,7 +46,6 @@ Raw export shape: `{ "catalogo": [...], "archivos": [...], "categorias": [...], 
 | Agent rules | `.cursorrules`, `AGENTS.md` (Next 16 docs pointer) |
 | Memory / context | Claude-mem (when Chroma online) |
 | Design source | Autosell identidad visual PDF |
-| Legacy reference | Live [autosell.mx](https://autosell.mx) |
 | Sibling ops | `/Extra/Yandex.Disk/Autosell/Auto-upload` inventory tooling |
 
 ## External services (current)
@@ -54,7 +53,7 @@ Raw export shape: `{ "catalogo": [...], "archivos": [...], "categorias": [...], 
 ```mermaid
 flowchart LR
   Browser[Browser] --> Next[Next.js app]
-  Next --> CDN[autosell.mx image CDN<br/>/public/uploads/catalogo]
+  Next --> CDN[Photos on Neubox<br/>/public/uploads/catalogo via Nginx]
   Next --> WA[wa.me WhatsApp deep links]
   Next --> Tel[tel: +52 614 227 4381]
 ```
@@ -63,15 +62,15 @@ flowchart LR
 | --- | --- |
 | WhatsApp | Client deep links only (no Business API yet) |
 | Phone | `tel:` links |
-| Inventory images | Hotlinked from legacy CDN |
+| Hosting | DigitalOcean droplet, Nginx, systemd ([DEPLOY_VPS.md](./DEPLOY_VPS.md)) |
+| Inventory images | Stored on Neubox, proxied and cached by Nginx |
+| Inventory data | Blackbox MariaDB on Neubox, read every 15 minutes |
 | CRM / email | Not wired — WhatsApp is the lead sink |
 
 ## Recommended additions (roadmap)
 
 | Need | Candidate tools |
 | --- | --- |
-| Hosting | Vercel / Cloudflare / Oracle (existing Autosell infra) |
-| Inventory DB | Postgres / existing dump `autosellmx.dump` |
 | Observability | Vercel Analytics, Plausible, or GA4 |
 | Forms backend | Server Actions + Resend / Twilio |
 | Design QA | Playwright MCP / Chromatic |

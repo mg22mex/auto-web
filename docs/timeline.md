@@ -19,11 +19,16 @@ timeline
                : Production build verified
                : Initial push to github.com/mg22mex/auto-web
     2026-11-07 evening : Website documentation suite added
-  section Near-term roadmap
-    Phase 1 : Live inventory API / DB sync from Auto-upload
-    Phase 2 : Appointment backend + CRM / Twilio hooks
-    Phase 3 : Full media gallery · sold states · analytics
-    Phase 4 : Cutover DNS from legacy autosell.mx
+  section Inventory · Nov-Dec 2026
+    2026-11-26 : Blackbox inventory sync and vehicle gallery
+    2026-12-06 : New home, careers page, certified badge
+    2026-12-28 : Snapshot pipeline with no DB credentials on the web app
+  section Live · Dec 2026
+    2026-12-29 : autosell.mx on the droplet with HTTPS
+               : Tipo filter · 12.99% rate · warranty wording · photo fix
+               : Blackbox admin proxied from Neubox
+    2026-12-30 : Internal v37 page with shared database
+               : Job applications routed to branch managers
 ```
 
 ## Milestone table
@@ -35,6 +40,10 @@ timeline
 | 2026-11-07 | App scaffold + core sales UI | Commit `404f729` |
 | 2026-11-07 | GitHub remote established | `origin` → `mg22mex/auto-web` |
 | 2026-11-07 | Documentation published | `docs/*` (this suite) |
+| 2026-11-26 | Live inventory sync from Blackbox | Commit `512cc00` |
+| 2026-12-28 | Snapshot pipeline | Commit `dc9b4f5` |
+| 2026-12-29 | Public site live on the droplet | [DEPLOY_VPS.md](./DEPLOY_VPS.md) |
+| 2026-12-30 | Internal v37 layover live | [layover/README.md](../layover/README.md) |
 
 ## Git history (repo)
 
@@ -42,25 +51,21 @@ timeline
 | --- | --- |
 | `75192e1` | Initial commit from Create Next App |
 | `404f729` | Build Autosell.MX site with brand tokens and core sales components |
+| `56250ef` | Add website documentation |
+| `e1887f1` | Align package-lock name; document Yandex Disk install recovery |
+| `512cc00` | Blackbox inventory sync, vehicle gallery, contact updates |
+| `ad959c6` | Trim Garantías and Financiamiento from navigation |
+| `b092a0a` | Home, careers and certified crest |
+| `dc9b4f5` | Allowlisted snapshot pipeline |
 
-## Roadmap detail
+Later commits: `git log`.
 
-### Phase 1 — Inventory truth
-- Replace `src/data/inventory.ts` seed with API/DB
-- Keep `Vehicle` type and JSON-LD contract
-- Cascading make → model filters (per `.cursorrules`)
+## Roadmap
 
-### Phase 2 — Lead operations
-- Persist LeadForm submissions (not only WhatsApp open)
-- Optional Twilio / CRM sync
-- Cita calendar or Monday.com / Slack alerts
+**Done:** live inventory sync, cascading filters, photo gallery, DNS cutover.
 
-### Phase 3 — Experience depth
-- Multi-image galleries with aspect-ratio grids
-- Sold overlays / waitlist
-- Analytics (search queries, calculator engagement, WA click-through)
-
-### Phase 4 — Cutover
-- Staging parity check vs legacy catalog
-- SEO redirects from old vehicle URLs
-- DNS / CDN switch to Next deployment
+**Open**
+- Fix slow images after restarts ([known issues](./DEPLOY_VPS.md#known-issues))
+- Layover: user roles, off-server backup copies, normalized tables
+- Save LeadForm submissions (today they only open WhatsApp); optional CRM or calendar
+- Redirects from old vehicle URLs; analytics

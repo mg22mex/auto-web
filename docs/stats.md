@@ -1,18 +1,18 @@
 # Stats
 
-Snapshot as of **2026-11-07** (documentation publish). Re-measure after major releases.
+Snapshot as of **2026-12-30**. Re-measure after major releases.
 
 ## Repository
 
 | Metric | Value |
 | --- | --- |
-| Tracked source files (`src/**/*.ts(x)`) | 27 |
-| Approximate LOC in `src` | ~1,940 |
+| Source files (`src/**/*.ts(x)`) | 41 |
+| Approximate LOC in `src` | ~3,900 |
 | App routes (user-facing) | 6 (+ dynamic `/vehiculo/[slug]`; 2 legacy redirects) |
-| Shared components | 14 |
-| Lib modules | 5 (`types`, `format`, `financing`, `whatsapp`, `cn`) |
-| Seed inventory vehicles | 8 |
-| Git commits at docs publish | 2 (+ docs commit) |
+| Shared components | 18 |
+| Lib modules | 5 (`types`, `format`, `financing`, `whatsapp`, `cn`) + `inventory/` (7) |
+| Live vehicles | 122 (changes with every sync) |
+| Seed vehicles (fallback only) | 8 |
 | Package name | `autosell-web` `0.1.0` |
 
 ## Product surface
@@ -24,7 +24,7 @@ Snapshot as of **2026-11-07** (documentation publish). Re-measure after major re
 | Button variants | 4 (`primary`, `secondary`, `whatsapp`, `ghost`) |
 | Financing plazos | 5 (12–60 months) |
 | Enganche range | 10%–50% |
-| Reference APR | 15%\* informational |
+| Reference APR | 12.99% illustrative |
 | WhatsApp E.164 | `526142274381` |
 | Price currency | MXN |
 
@@ -32,19 +32,19 @@ Snapshot as of **2026-11-07** (documentation publish). Re-measure after major re
 
 | Route | Role |
 | --- | --- |
-| `/` | Hero, search, destacados, on-page simulator, lead |
+| `/` | Hero, search, quick filter, trust pillars, certified, testimonials |
 | `/catalogo` | Filtered inventory (PPR + Suspense) |
 | `/vehiculo/[slug]` | Detail, calculator, lead, JSON-LD |
 | `/cita` | Appointment intake |
 | `/nosotros` | About / locations / AI line |
-| `/trabaja-con-nosotros` | Careers / RH WhatsApp form |
+| `/trabaja-con-nosotros` | Careers form, routed by branch |
 | `/vende-tu-auto` | Seller intake |
 | `/financiamiento` | Redirect → `/` (legacy) |
 | `/garantias` | Redirect → `/` (legacy) |
 
 ## Build / runtime
 
-| Check | Status (initial delivery) |
+| Check | Status |
 | --- | --- |
 | `npm run build` | Pass (Next 16.4 Turbopack) |
 | Cache Components | Enabled |
