@@ -43,6 +43,9 @@ node scripts/sync-blackbox.mjs --from-json ./exports/blackbox-raw.json
 
 Writes `data/vehicles.json`. If that file is missing/empty, the app falls back to the in-memory seed.
 
+The internal layover on `:8443` can publish a separate staged catalog with `layover/publicar-catalogo.mjs`.
+That file is not what `/catalogo` reads today. See [`layover/README.md`](layover/README.md).
+
 ## Core modules
 
 - `Navbar`, `SearchBar`, `VehicleCard`

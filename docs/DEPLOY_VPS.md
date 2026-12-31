@@ -12,6 +12,7 @@
 | Blackbox admin `/blackbox…` | Neubox, proxied by Nginx, never cached |
 | Vehicle database `autosell_blackbox` | Neubox MariaDB, read by the sync job only |
 | Internal v37 vehicle control | Droplet, port 8443, separate service and database: [`layover/README.md`](../layover/README.md) |
+| Layover catalog publish (staged) | `/var/lib/autosell-publish/`. Not served. `/catalogo` still uses the Blackbox snapshot |
 | `mail.autosell.mx`, `nube.autosell.mx` | Not on this droplet. Do not change their DNS |
 
 ```mermaid
@@ -43,6 +44,7 @@ Services: `autosell-web`, `autosell-sync.timer`, `nginx`, `mariadb` and `autosel
 - Keep Remote MySQL in cPanel limited to `162.243.111.103`. Never `%`.
 - Keep `DB_*` out of `web.env`.
 - Leave `autosell_blackbox` and `/public/uploads/catalogo` on Neubox: the site depends on both.
+- The layover publisher is off unless `LAYOVER_PUBLISH=1`. It must not replace `data/vehicles.json` until `/catalogo` is deliberately switched.
 
 ## Deploy a site change
 

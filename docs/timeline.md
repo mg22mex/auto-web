@@ -29,6 +29,7 @@ timeline
                : Blackbox admin proxied from Neubox
     2026-12-30 : Internal v37 page with shared database
                : Job applications routed to branch managers
+    2026-12-31 : Staged layover catalog publisher; public catalog still on Blackbox
 ```
 
 ## Milestone table
@@ -44,6 +45,7 @@ timeline
 | 2026-12-28 | Snapshot pipeline | Commit `dc9b4f5` |
 | 2026-12-29 | Public site live on the droplet | [DEPLOY_VPS.md](./DEPLOY_VPS.md) |
 | 2026-12-30 | Internal v37 layover live | [layover/README.md](../layover/README.md) |
+| 2026-12-31 | Staged layover catalog publisher | `/var/lib/autosell-publish/`; `/catalogo` still on Blackbox |
 
 ## Git history (repo)
 
@@ -66,6 +68,6 @@ Later commits: `git log`.
 
 **Open**
 - Fix slow images after restarts ([known issues](./DEPLOY_VPS.md#known-issues))
-- Layover: user roles, off-server backup copies, normalized tables
+- Layover: user roles, off-server backup copies, normalized tables, and a deliberate `/catalogo` cutover from the staged publisher
 - Save LeadForm submissions (today they only open WhatsApp); optional CRM or calendar
 - Redirects from old vehicle URLs; analytics

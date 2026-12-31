@@ -34,7 +34,7 @@ Template: `deploy/layover.env.example`. The installer generates `DB_PASSWORD`. N
 ```bash
 # locally, in layover/
 npm ci && npm run build
-tar czf - package.json package-lock.json README.md convertir-paquete.mjs api sql deploy dist \
+tar czf - package.json package-lock.json README.md convertir-paquete.mjs publicar-catalogo.mjs api sql deploy dist \
   | ssh root@162.243.111.103 'mkdir -p /opt/autosell-layover && tar xzf - -C /opt/autosell-layover'
 ssh root@162.243.111.103 'bash /opt/autosell-layover/deploy/install.sh'
 ```
@@ -157,20 +157,31 @@ on the public site are not required for the layover.
 
 ## Capture once, publish outward
 
-Staff enter and edit a unit only on `https://autosell.mx:8443/`. Do not re-type it in Blackbox.
+Staff enter and edit a unit only on `https://autosell.mx:8443/`. The publisher reads that database and writes
+a separate catalog file. It does not write `autosell_blackbox`, `web.env`, or the live `data/vehicles.json`.
 
-A later publisher, not installed yet, should:
+```bash
+# simulation; writes nothing
+node publicar-catalogo.mjs
 
-1. Read `layover_state` (or a snapshot). Do not give the public site `DB_*` for `autosell_layover`.
-2. Publish only units with status `Disponible` or `Apartado`. Skip `Vendido` and `Baja`.
-3. Send public fields only: make, model, year, km, color, transmission if present, prices, cover photo.
-   Drop owner name/phone, costs, commissions, invoice scans, notes, and consignment contracts.
-4. Write the public catalog through one outbound path (today: Blackbox, which `autosell-sync.timer` already
-   copies to the site). Do not edit `web.env` or open a second intake form.
-5. Keep a mapping from layover unit id to the public catalog id so a later edit updates the same listing.
+# writes /var/lib/autosell-publish/{catalog.json,media/,audit.jsonl}
+LAYOVER_PUBLISH=1 node publicar-catalogo.mjs --live
+```
 
-Until that publisher exists, the public catalog stays on its current Blackbox feed. This page does not write
-to `autosell_blackbox`.
+`LAYOVER_PUBLISH` is the kill switch. Without `1`, `--live` exits and writes nothing. A second live run with
+the same layover state leaves `catalog.json` unchanged.
+
+Included: `Disponible` as `Available`, and `Apartado` as `Sold` so the current site would hide it. Skipped:
+`Vendido`, `Baja`, blank km, missing cash price, and any cover that is not a layover blob. Transmission and
+body type are not stored in the layover, so the file uses `—`.
+
+The file drops owner name and phone, costs, notes, invoice scans, plates, contract, sale, and receipt.
+Cover photos are copied to `media/<sha>.jpg`. The URLs use `https://autosell.mx/media/layover/…`, never
+`:8443` or `/api/blobs/`.
+
+The public site still reads Blackbox through `autosell-sync.timer`. Switching `/catalogo` to this file needs
+a separate change: serve `/media/layover/` and point the site snapshot at the published file. Until then,
+editing a unit on `:8443/` does not change `autosell.mx`.
 
 ## Optional: move to layover.autosell.mx
 
