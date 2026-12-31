@@ -34,7 +34,7 @@ Template: `deploy/layover.env.example`. The installer generates `DB_PASSWORD`. N
 ```bash
 # locally, in layover/
 npm ci && npm run build
-tar czf - package.json package-lock.json README.md api sql deploy dist \
+tar czf - package.json package-lock.json README.md convertir-paquete.mjs api sql deploy dist \
   | ssh root@162.243.111.103 'mkdir -p /opt/autosell-layover && tar xzf - -C /opt/autosell-layover'
 ssh root@162.243.111.103 'bash /opt/autosell-layover/deploy/install.sh'
 ```
@@ -85,6 +85,30 @@ ssh root@162.243.111.103 'tar czf - -C /var/lib autosell-layover' > layover-$(da
 The page's **Respaldo** button downloads a full JSON with photos included; **Restaurar** imports it, or any
 v37 backup. Units with the same ID are replaced and nothing else is deleted. An empty backup changes nothing.
 
+## Import the "datos para servidor" package
+
+`convertir-paquete.mjs` turns the exported package (`unidades.json`, vendors CSV, photos, invoices) into one
+backup file that **Restaurar** accepts. It never connects to a database and will not overwrite its output.
+
+```bash
+node convertir-paquete.mjs <package folder> <output.json>   # prints the counts
+npm run test:convertir
+```
+
+- `anio` as text or number becomes a number. A blank `km` stays blank, `0` stays `0`, other text is rejected.
+- A unit without photos gets an empty list. A listed photo or invoice that is not on disk stops the conversion.
+- A local `<id>_foto1.*` is used before the catalog URL, so downloaded photos end up stored in the layover.
+
+Keep the package and its output outside every web root and outside Git (on the droplet:
+`/var/lib/autosell-import`, root only). Then:
+
+1. Back up: `mariadb-dump --single-transaction autosell_layover | gzip > <file>.sql.gz`, a tar of
+   `/var/lib/autosell-layover`, and `POST /api/backups`.
+2. Import with **Restaurar**. Importing the same file again leaves the version unchanged.
+3. To undo it, restore the snapshot from before the import with `deploy/restore.sh`.
+
+**Do not import again once employees have started editing:** units with the same ID go back to the package's values.
+
 ## Verify
 
 ```bash
@@ -114,6 +138,11 @@ rm /etc/nginx/sites-enabled/autosell-layover && nginx -t && systemctl reload ngi
 The source of truth today is the JSON in `layover_state.doc`. `sql/next/010_normalized.sql` creates and fills
 `unidades` and `vendedores` from it for SQL reporting. It is repeatable, but it is a copy: the page does not
 read or update it. Run it with `mariadb autosell_layover < sql/next/010_normalized.sql`.
+
+Do not run the PHP prototype's `importar_unidades.sql` against these tables. Its column names differ
+(`tiene_fact` is `tiene_factura` here, `p_contado` is `precio_contado`, and so on) and it lacks the required
+`datos` and `version`. The full mapping is in the header of `010_normalized.sql`. Import the package into the
+layover first, then run 010. 010 deletes and refills `unidades` every time, so never run it on the prototype's database.
 
 ## Optional: move to layover.autosell.mx
 

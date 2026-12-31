@@ -1,6 +1,20 @@
 -- SIGUIENTE FASE. install.sh NO lo aplica: hoy la fuente de verdad es layover_state.doc.
 -- Crea unidades/vendedores y las llena desde el estado actual. Se puede repetir.
 -- Aplicarlo no cambia la app; sirve para reportes SQL y como base de la migración.
+--
+-- OJO: hace DELETE FROM unidades cada vez. No ejecutarlo en una base que tenga las tablas del prototipo PHP.
+--
+-- importar_unidades.sql (prototipo PHP) NO es compatible con estas tablas: falla con
+-- "Unknown column 'tiene_fact'". No usar INSERT IGNORE para forzarlo: IGNORE convierte en avisos
+-- los valores que faltan o no caben y puede dejar filas incompletas. Equivalencias:
+--   tiene_fact  -> tiene_factura        p_contado   -> precio_contado
+--   tipo_fact   -> tipo_factura         p_fin       -> precio_financiado
+--   num_fact    -> num_factura          actualizado -> actualizado_en
+--   creado      -> sin equivalente      archivos (tabla) -> medios dentro de datos
+--   datos, version: obligatorias aquí; el SQL del prototipo no las trae
+--   legacy_id, marca, modelo, anio, km, color, niv, llegada, estatus, tipo, dueno, dueno_tel, notas: igual
+-- El camino correcto es importar el paquete en el layover (ver README) y después aplicar este archivo,
+-- que llena las tablas desde layover_state.doc. Así un km vacío queda NULL y no 0.
 CREATE TABLE IF NOT EXISTS vendedores (
   id        INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   nombre    VARCHAR(120) NOT NULL,

@@ -67,3 +67,15 @@ next-env.d.ts
 Respaldo_Unidades_*.json
 .htpasswd
 *.htpasswd
+
+# Archives, database dumps and the v37 import package (real customer data)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.sql.gz
+*.json.gz
+/Autosell_datos_para_servidor/
+respaldo-layover-*.json
+media-manifest.csv
+importar_unidades.sql
