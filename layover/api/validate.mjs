@@ -28,7 +28,12 @@ function validarUnidad(u) {
   if (typeof u.id !== "string" || !ID.test(u.id)) falla("id", "ID no válido");
   for (const k of ["marca", "modelo"]) if (typeof u[k] !== "string" || !u[k].trim()) falla(k, "falta");
   if (!["Propio", "Consigna"].includes(u.tipo)) falla("tipo", "debe ser Propio o Consigna");
-  if (!["Disponible", "Apartado", "Vendido"].includes(u.estatus)) falla("estatus", "no reconocido");
+  if (!["Disponible", "Apartado", "Vendido", "Baja"].includes(u.estatus)) falla("estatus", "no reconocido");
+  if (u.bajaFecha != null && u.bajaFecha !== "") {
+    if (typeof u.bajaFecha !== "string" || !FECHA.test(u.bajaFecha) || Number.isNaN(Date.parse(u.bajaFecha)))
+      falla("bajaFecha", "falta la fecha de baja (AAAA-MM-DD)");
+    else if (u.estatus !== "Baja") falla("bajaFecha", "solo aplica cuando el estatus es Baja");
+  }
   if (typeof u.llegada !== "string" || !FECHA.test(u.llegada) || Number.isNaN(Date.parse(u.llegada)))
     falla("llegada", "falta la fecha de llegada (AAAA-MM-DD)");
   for (const k of ["anio", "km", "pContado", "pFin"]) if (!esNumero(u[k])) falla(k, "debe ser un número");

@@ -15,6 +15,12 @@
 --   legacy_id, marca, modelo, anio, km, color, niv, llegada, estatus, tipo, dueno, dueno_tel, notas: igual
 -- El camino correcto es importar el paquete en el layover (ver README) y después aplicar este archivo,
 -- que llena las tablas desde layover_state.doc. Así un km vacío queda NULL y no 0.
+--
+-- 2026-12-31: el layover acepta estatus Baja y el campo opcional bajaFecha (AAAA-MM-DD).
+-- Este archivo todavía no se aplica. Antes de usarlo hay que ampliar el ENUM a
+-- ('Disponible','Apartado','Vendido','Baja') y agregar baja_fecha DATE NULL.
+-- importar_unidades.sql tampoco trae baja_fecha. No ejecutarlo ni este archivo contra producción
+-- mientras el ENUM siga sin Baja: una unidad en Baja haría fallar el INSERT.
 CREATE TABLE IF NOT EXISTS vendedores (
   id        INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   nombre    VARCHAR(120) NOT NULL,

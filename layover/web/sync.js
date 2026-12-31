@@ -96,7 +96,7 @@
   /* ---------- Conflictos ---------- */
   const ETIQUETAS = { marca: 'Marca', modelo: 'Modelo', anio: 'Año', km: 'Kilometraje', color: 'Color', niv: 'Placas / NIV', llegada: 'Llegada',
     estatus: 'Estatus', tipo: 'Tipo', dueno: 'Dueño', duenoTel: 'Tel. dueño', tieneFact: '¿Factura?', tipoFact: 'Tipo de factura', numFact: 'No. factura',
-    pContado: 'Precio de contado', pFin: 'Precio financiado', notas: 'Notas', fotos: 'Fotos', factura: 'Factura escaneada', recibo: 'Recibo de apartado',
+    pContado: 'Precio de contado', pFin: 'Precio financiado', notas: 'Notas', bajaFecha: 'Fecha de baja', fotos: 'Fotos', factura: 'Factura escaneada', recibo: 'Recibo de apartado',
     apartados: 'Apartados', apartadosVencidos: 'Apartados vencidos', venta: 'Venta', contrato: 'Contrato', costos: 'Costos' };
   function preguntarConflicto(mia, suya) {
     return new Promise((res) => {

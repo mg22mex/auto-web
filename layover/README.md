@@ -144,6 +144,34 @@ Do not run the PHP prototype's `importar_unidades.sql` against these tables. Its
 `datos` and `version`. The full mapping is in the header of `010_normalized.sql`. Import the package into the
 layover first, then run 010. 010 deletes and refills `unidades` every time, so never run it on the prototype's database.
 
+The page now accepts `Baja` and optional `bajaFecha`. 010's `estatus` ENUM and `importar_unidades.sql` do not.
+Do not apply either script until the ENUM includes `Baja` and a nullable `baja_fecha` column exists. The live
+source of truth remains `layover_state.doc`. Backup JSON stays `{version:2, unidades:[], vendedores:[]}`.
+
+## Price tags and photos
+
+Photos in the layover are same-origin `/api/blobs/…` files, so the browser can draw them and export PNG/PDF.
+If a photo is still an external URL without CORS, printing overlays the photo (`precPag`) and **Descargar PDF**
+asks you to print and choose *Save as PDF*. The single **PNG** download still omits that photo. CORS headers
+on the public site are not required for the layover.
+
+## Capture once, publish outward
+
+Staff enter and edit a unit only on `https://autosell.mx:8443/`. Do not re-type it in Blackbox.
+
+A later publisher, not installed yet, should:
+
+1. Read `layover_state` (or a snapshot). Do not give the public site `DB_*` for `autosell_layover`.
+2. Publish only units with status `Disponible` or `Apartado`. Skip `Vendido` and `Baja`.
+3. Send public fields only: make, model, year, km, color, transmission if present, prices, cover photo.
+   Drop owner name/phone, costs, commissions, invoice scans, notes, and consignment contracts.
+4. Write the public catalog through one outbound path (today: Blackbox, which `autosell-sync.timer` already
+   copies to the site). Do not edit `web.env` or open a second intake form.
+5. Keep a mapping from layover unit id to the public catalog id so a later edit updates the same listing.
+
+Until that publisher exists, the public catalog stays on its current Blackbox feed. This page does not write
+to `autosell_blackbox`.
+
 ## Optional: move to layover.autosell.mx
 
 1. At Neubox DNS, add an A record `layover` → `162.243.111.103`. Do not touch `mail` or `nube`.
